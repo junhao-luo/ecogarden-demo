@@ -137,11 +137,11 @@ requirements.txt (Python deps for Vercel Functions, repo root)
   - `class Scenario { final List<ScenarioStep> steps; static Future<Scenario> load(AssetBundle bundle); }`
   - `class DemoClock { DateTime now; void jumpTo(String hhmm); }` with base date `2026-12-17` (Thursday).
 
-- [ ] **Step 1: Generate fixtures** with `python3 tools/gen_fixtures.py` (see kit file). It writes the five JSON fixtures from the waypoints in the script: dorm `24.1588, 120.6612` (示意), bus stop near dorm `24.1597, 120.6601` named `西屯宿舍站（示意）`, Feng Chia University stop `24.1789, 120.6474` named `逢甲大學站`, 資電館 `24.1797, 120.6463`. Bus `25路（示意）` vehicle `DEMO-25-01` runs 08:20–08:34 with a position every 20 s; the user's GPS trace on the bus follows it with ≤ 20 m noise; a second bus `DEMO-35-02` runs a parallel road 300–600 m away as a distractor. Walk trace 08:34–08:42, about 450 m at 3.4–4.6 km/h.
-- [ ] **Step 2: Write `scenario_day.json`** with the 9 steps in `StepId` order, copying times, places and titles from SPEC §2. `samplePhotos` per step: busStop → `stop_sign_dorm.jpg` (team photo), `stop_sign_fcu.jpg` (wrong stop, should reject); lunchContainer → `container_reusable.jpg`, `container_disposable.jpg`; drinkTumbler → `tumbler.jpg`, `container_reusable.jpg` (duplicate test).
-- [ ] **Step 3: Write failing tests:** `Scenario.load` returns 9 steps, first `onboarding` with `timeLabel == '07:50'`, last `summary` with `'21:00'`; `DemoClock()..jumpTo('08:20')` gives `DateTime(2026,12,17,8,20)`.
-- [ ] **Step 4: Run** `flutter test test/scenario` → FAIL. **Step 5: Implement.** **Step 6: Run** → PASS.
-- [ ] **Step 7: Commit** `feat: scenario model and fixtures`.
+- [x] **Step 1: Generate fixtures** with `python3 tools/gen_fixtures.py` (see kit file). It writes the five JSON fixtures from the waypoints in the script: dorm `24.1588, 120.6612` (示意), bus stop near dorm `24.1597, 120.6601` named `西屯宿舍站（示意）`, Feng Chia University stop `24.1789, 120.6474` named `逢甲大學站`, 資電館 `24.1797, 120.6463`. Bus `25路（示意）` vehicle `DEMO-25-01` runs 08:20–08:34 with a position every 20 s; the user's GPS trace on the bus follows it with ≤ 20 m noise; a second bus `DEMO-35-02` runs a parallel road 300–600 m away as a distractor. Walk trace 08:34–08:42, about 450 m at 3.4–4.6 km/h.
+- [x] **Step 2: Write `scenario_day.json`** with the 9 steps in `StepId` order, copying times, places and titles from SPEC §2. `samplePhotos` per step: busStop → `stop_sign_dorm.jpg` (team photo), `stop_sign_fcu.jpg` (wrong stop, should reject); lunchContainer → `container_reusable.jpg`, `container_disposable.jpg`; drinkTumbler → `tumbler.jpg`, `container_reusable.jpg` (duplicate test).
+- [x] **Step 3: Write failing tests:** `Scenario.load` returns 9 steps, first `onboarding` with `timeLabel == '07:50'`, last `summary` with `'21:00'`; `DemoClock()..jumpTo('08:20')` gives `DateTime(2026,12,17,8,20)`.
+- [x] **Step 4: Run** `flutter test test/scenario` → FAIL. **Step 5: Implement.** **Step 6: Run** → PASS.
+- [x] **Step 7: Commit** `feat: scenario model and fixtures`.
 
 ### Task 4: Carbon and points engine
 

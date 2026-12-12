@@ -23,6 +23,8 @@ DORM = (24.1588, 120.6612)
 DORM_STOP = (24.1597, 120.6601)
 FCU_STOP = (24.1789, 120.6474)
 CLASSROOM = (24.1797, 120.6463)
+# Walk from the FCU stop round the campus edge to 資電館, about 450 m (示意)
+WALK_PATH = [FCU_STOP, (24.1805, 120.6474), (24.1805, 120.6455), CLASSROOM]
 # Bus 25 path (illustrative): dorm stop -> two turns -> FCU stop
 BUS25_PATH = [DORM_STOP, (24.1650, 120.6560), (24.1720, 120.6530), FCU_STOP]
 # Distractor bus 35 on a parallel road ~400 m east
@@ -47,8 +49,11 @@ def lerp_path(path, frac):
 
 
 def jitter(p, metres):
-    dlat = random.uniform(-metres, metres) / 111_000
-    dlng = random.uniform(-metres, metres) / (111_000 * math.cos(math.radians(p[0])))
+    """Move p by a random offset of at most `metres` in any direction."""
+    r = metres * math.sqrt(random.random())
+    a = random.uniform(0, 2 * math.pi)
+    dlat = r * math.cos(a) / 111_000
+    dlng = r * math.sin(a) / (111_000 * math.cos(math.radians(p[0])))
     return (p[0] + dlat, p[1] + dlng)
 
 
@@ -76,7 +81,7 @@ def main():
         "DEMO-35-02": {"route": "35路（示意）", "positions": track(BUS35_PATH, ride_start, ride_end, 20)},
     }
     user_bus = track(BUS25_PATH, ride_start, ride_end, 20, noise_m=15)
-    walk = track([FCU_STOP, CLASSROOM], DAY.replace(hour=8, minute=34), DAY.replace(hour=8, minute=42), 15, noise_m=4)
+    walk = track(WALK_PATH, DAY.replace(hour=8, minute=34), DAY.replace(hour=8, minute=42), 15, noise_m=3)
 
     options = {
         "origin": "宿舍（示意）", "destination": "資電館", "weather": "小雨",

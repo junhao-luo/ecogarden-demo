@@ -1,0 +1,79 @@
+{
+  "date": "2026-12-17",
+  "weekday": "星期四",
+  "note": "情境資料皆為示意（SPEC §2）",
+  "steps": [
+    {
+      "id": "onboarding",
+      "timeLabel": "07:50",
+      "place": "宿舍",
+      "title": "第一次打開 App",
+      "description": "登入、選平常的交通方式「機車」、同意定位與隱私說明，進入首頁，花園是空的初始狀態。",
+      "samplePhotos": []
+    },
+    {
+      "id": "routePlan",
+      "timeLabel": "08:10",
+      "place": "宿舍",
+      "title": "9:00 要到資電館上課",
+      "description": "AI 路線比較：選「指定抵達時間 09:00」，比較步行、公車、YouBike、機車。AI 推薦公車：08:34 抵達，比機車少排碳；當天小雨，不推薦 YouBike。",
+      "samplePhotos": []
+    },
+    {
+      "id": "busStop",
+      "timeLabel": "08:16",
+      "place": "宿舍外公車站",
+      "title": "走到站牌、等車",
+      "description": "搭公車任務：用 App 相機拍站牌，AI 讀出站名並比對附近站牌，站牌驗證通過。",
+      "samplePhotos": ["stop_sign_dorm.jpg", "stop_sign_fcu.jpg"]
+    },
+    {
+      "id": "busRide",
+      "timeLabel": "08:20",
+      "place": "公車上",
+      "title": "搭公車到逢甲大學站",
+      "description": "行程畫面：地圖上使用者 GPS 點與公車位置一起移動，比對進度 x/3。連續 3 點距離 50 公尺內，公車任務完成，+40 點，顯示估算減碳。",
+      "samplePhotos": []
+    },
+    {
+      "id": "walkToClass",
+      "timeLabel": "08:34",
+      "place": "逢甲大學站 → 資電館",
+      "title": "下車後走路到教室",
+      "description": "步行自動記錄：控制面板顯示感測器狀態，分類器判定為步行，步行任務完成，+20 點。",
+      "samplePhotos": []
+    },
+    {
+      "id": "lunchContainer",
+      "timeLabel": "12:10",
+      "place": "學生餐廳",
+      "title": "買午餐，用自己的環保餐盒",
+      "description": "自備杯具任務：App 相機拍餐盒，AI 判斷可重複使用，重複照片檢查，+15 點；拍一次性紙餐盒會被拒絕。",
+      "samplePhotos": ["container_reusable.jpg", "container_disposable.jpg"]
+    },
+    {
+      "id": "drinkTumbler",
+      "timeLabel": "15:30",
+      "place": "飲料店",
+      "title": "用自己的環保杯買飲料",
+      "description": "拍環保杯，+15 點，提示店家折 5 元；再拍一次中午的餐盒照片會被判定為重複照片。",
+      "samplePhotos": ["tumbler.jpg", "container_reusable.jpg"]
+    },
+    {
+      "id": "eveningGarden",
+      "timeLabel": "21:00",
+      "place": "宿舍",
+      "title": "回到宿舍佈置花園",
+      "description": "花園、商店買一棵臺灣欒樹並擺放、每日任務 3/3、連續天數、每週排行榜、成就進度。",
+      "samplePhotos": []
+    },
+    {
+      "id": "summary",
+      "timeLabel": "21:00",
+      "place": "宿舍",
+      "title": "回顧今天",
+      "description": "一天總結：點數、估算減碳、任務完成。",
+      "samplePhotos": []
+    }
+  ]
+}
