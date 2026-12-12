@@ -1,0 +1,5 @@
+# Offline training and tests only (not deployed)
+scikit-learn>=1.4
+m2cgen>=0.10
+numpy>=1.26
+pytest>=8.0

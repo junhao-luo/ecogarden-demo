@@ -1,0 +1,37 @@
+{
+  "origin": "宿舍（示意）",
+  "destination": "資電館",
+  "weather": "小雨",
+  "options": [
+    {
+      "mode": "walk",
+      "minutes": 40,
+      "km": 2.7
+    },
+    {
+      "mode": "bus",
+      "minutes": 24,
+      "km": 3.4,
+      "busRoute": "25路（示意）",
+      "timetable": [
+        "08:08",
+        "08:20",
+        "08:32"
+      ],
+      "rideMinutes": 14,
+      "walkToStopMinutes": 4
+    },
+    {
+      "mode": "youbike",
+      "minutes": 16,
+      "km": 3.0,
+      "bikesAvailable": 3,
+      "docksFree": 12
+    },
+    {
+      "mode": "scooter",
+      "minutes": 11,
+      "km": 3.2
+    }
+  ]
+}

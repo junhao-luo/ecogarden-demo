@@ -1,0 +1,22 @@
+# Flutter / Dart
+.dart_tool/
+.packages
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+pubspec_overrides.yaml
+# Flutter SDK cloned by the Vercel build
+/flutter/
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+ml/data/
+# Env and local
+.env
+.env.local
+.vercel
+.DS_Store
+.idea/
+.vscode/
