@@ -96,12 +96,12 @@ requirements.txt (Python deps for Vercel Functions, repo root)
 **Interfaces:**
 - Produces: `class EcoGardenApp extends StatelessWidget` in `lib/app.dart` (home: placeholder `Text('EcoGarden')`).
 
-- [ ] **Step 1: Create the project** with the command above. Do not overwrite kit files (`CLAUDE.md`, `README.md`, `docs/`, `design/`, `api/`, `ml/`, `assets/photos/`, `vercel.json`, `.gitignore`).
-- [ ] **Step 2: Add dependencies** to `pubspec.yaml`: flutter_riverpod, go_router, firebase_core, firebase_auth, cloud_firestore, firebase_ai, camera, flutter_map, latlong2, google_fonts, http, collection, intl. Dev: flutter_lints, mocktail. Register `assets/data/`, `assets/photos/`, `assets/garden/`. Run `flutter pub get`.
-- [ ] **Step 3: Write the failing smoke test** `test/smoke_test.dart`: pump `EcoGardenApp`, expect `find.text('EcoGarden')` one widget.
-- [ ] **Step 4: Run** `flutter test test/smoke_test.dart` → FAIL (EcoGardenApp undefined).
-- [ ] **Step 5: Implement** `lib/app.dart` and `lib/main.dart` (runApp inside ProviderScope).
-- [ ] **Step 6: Run** `flutter test` → PASS. Run `flutter build web --release` → `build/web/index.html` exists.
+- [x] **Step 1: Create the project** with the command above. Do not overwrite kit files (`CLAUDE.md`, `README.md`, `docs/`, `design/`, `api/`, `ml/`, `assets/photos/`, `vercel.json`, `.gitignore`).
+- [x] **Step 2: Add dependencies** to `pubspec.yaml`: flutter_riverpod, go_router, firebase_core, firebase_auth, cloud_firestore, firebase_ai, camera, flutter_map, latlong2, google_fonts, http, collection, intl. Dev: flutter_lints, mocktail. Register `assets/data/`, `assets/photos/`, `assets/garden/`. Run `flutter pub get`.
+- [x] **Step 3: Write the failing smoke test** `test/smoke_test.dart`: pump `EcoGardenApp`, expect `find.text('EcoGarden')` one widget.
+- [x] **Step 4: Run** `flutter test test/smoke_test.dart` → FAIL (EcoGardenApp undefined).
+- [x] **Step 5: Implement** `lib/app.dart` and `lib/main.dart` (runApp inside ProviderScope).
+- [x] **Step 6: Run** `flutter test` → PASS. Run `flutter build web --release` → `build/web/index.html` exists.
 - [ ] **Step 7: Commit** `chore: scaffold flutter web app`. Push to GitHub. In Vercel, import the repo (settings come from `vercel.json`). Confirm the preview URL shows "EcoGarden" and the CI workflow is green.
 
 ### Task 2: Design system and demo layout
