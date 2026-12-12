@@ -5,9 +5,16 @@
   "buildCommand": "flutter/bin/flutter build web --release --dart-define=GEMINI_MODEL=$GEMINI_MODEL",
   "outputDirectory": "build/web",
   "functions": {
-    "api/*.py": { "maxDuration": 10, "includeFiles": "assets/data/**" }
+    "api/*.py": {
+      "maxDuration": 10,
+      "includeFiles": "assets/data/**",
+      "excludeFiles": "{flutter/**,build/**,.dart_tool/**,lib/**,test/**,web/**,design/**,docs/**,ml/**,tools/**,assets/photos/**,assets/garden/**}"
+    }
   },
   "rewrites": [
-    { "source": "/((?!api/).*)", "destination": "/index.html" }
+    {
+      "source": "/((?!api/).*)",
+      "destination": "/index.html"
+    }
   ]
 }
