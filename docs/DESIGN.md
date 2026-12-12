@@ -1,6 +1,6 @@
 # EcoGarden 設計規範（Demo 用）
 
-設計依據：`design/reference/01_team_ui.jpg`（團隊原始設計，主要參考）、`02_transport_bus.png`（路線比較、公車核驗、行程完成）、`03_onboarding_shop.jpg`（初次設定、隱私、商店）。
+設計依據：`design/reference/01_team_ui.jpg`（團隊原始設計，主要參考）、`02_transport_bus.png`（路線比較、公車核驗、行程完成）、`03_onboarding_shop.jpg`（初次設定、隱私、商店）、`04_missions_report_rewards.png`（每週任務卡片、月報告、店家好禮；Demo 只借用任務進度條與報告卡片樣式）。
 
 ## 1. 風格
 
@@ -72,4 +72,4 @@
 | 公車核驗、行程完成 | 02 中、右 |
 | 任務、成就 | 01 下排第三張（只留三個成就） |
 | 排行榜 | 01 左下（改成每週、依行動次數） |
-| 一天總結 | 新畫面，沿用卡片與點數樣式 |
+| 一天總結 | 新畫面，沿用卡片與點數樣式；可參考 04 中間的報告卡片 |

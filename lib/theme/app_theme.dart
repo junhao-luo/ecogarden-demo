@@ -1,0 +1,66 @@
+import 'package:google_fonts/google_fonts.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'tokens.dart';
+
+/// ThemeData built from the EcoGarden tokens.
+///
+/// [useGoogleFonts] is false in widget tests, which have no network.
+ThemeData buildEcoTheme({bool useGoogleFonts = true}) {
+  const scheme = ColorScheme(
+    brightness: Brightness.light,
+    primary: EcoColors.primary,
+    onPrimary: Colors.white,
+    primaryContainer: EcoColors.primarySoft,
+    onPrimaryContainer: EcoColors.primaryDark,
+    secondary: EcoColors.primaryDark,
+    onSecondary: Colors.white,
+    tertiary: EcoColors.gold,
+    onTertiary: EcoColors.text,
+    error: EcoColors.danger,
+    onError: Colors.white,
+    surface: EcoColors.surface,
+    onSurface: EcoColors.text,
+    onSurfaceVariant: EcoColors.textMuted,
+    outline: EcoColors.divider,
+    outlineVariant: EcoColors.divider,
+  );
+
+  final base = TextTheme(
+    titleLarge: EcoText.title,
+    titleMedium: EcoText.cardTitle,
+    bodyLarge: EcoText.body,
+    bodyMedium: EcoText.body,
+    bodySmall: EcoText.caption,
+    labelLarge: EcoText.body.copyWith(fontWeight: FontWeight.w600),
+  );
+  final textTheme =
+      useGoogleFonts ? GoogleFonts.notoSansTcTextTheme(base) : base;
+
+  return ThemeData(
+    useMaterial3: true,
+    colorScheme: scheme,
+    scaffoldBackgroundColor: EcoColors.surface,
+    textTheme: textTheme,
+    fontFamily: useGoogleFonts ? GoogleFonts.notoSansTc().fontFamily : null,
+    dividerColor: EcoColors.divider,
+    splashFactory: InkSparkle.splashFactory,
+    appBarTheme: const AppBarTheme(
+      backgroundColor: EcoColors.surface,
+      foregroundColor: EcoColors.primaryDark,
+      elevation: 0,
+      centerTitle: true,
+    ),
+  );
+}
+
+/// Style for the `EcoGarden` wordmark: Noto Serif 26/500.
+TextStyle ecoWordmarkStyle({bool useGoogleFonts = true}) {
+  const style = TextStyle(
+    fontSize: 26,
+    fontWeight: FontWeight.w500,
+    color: EcoColors.primaryDark,
+    letterSpacing: 0.2,
+  );
+  return useGoogleFonts ? GoogleFonts.notoSerif(textStyle: style) : style;
+}

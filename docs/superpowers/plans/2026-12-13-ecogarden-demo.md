@@ -102,7 +102,7 @@ requirements.txt (Python deps for Vercel Functions, repo root)
 - [x] **Step 4: Run** `flutter test test/smoke_test.dart` → FAIL (EcoGardenApp undefined).
 - [x] **Step 5: Implement** `lib/app.dart` and `lib/main.dart` (runApp inside ProviderScope).
 - [x] **Step 6: Run** `flutter test` → PASS. Run `flutter build web --release` → `build/web/index.html` exists.
-- [ ] **Step 7: Commit** `chore: scaffold flutter web app`. Push to GitHub. In Vercel, import the repo (settings come from `vercel.json`). Confirm the preview URL shows "EcoGarden" and the CI workflow is green.
+- [x] **Step 7: Commit** `chore: scaffold flutter web app`. Push to GitHub. In Vercel, import the repo (settings come from `vercel.json`). Confirm the preview URL shows "EcoGarden" and the CI workflow is green.
 
 ### Task 2: Design system and demo layout
 
@@ -113,11 +113,11 @@ requirements.txt (Python deps for Vercel Functions, repo root)
 **Interfaces:**
 - Produces: `abstract final class EcoColors` (constants named exactly as in `docs/DESIGN.md`), `EcoRadii`, `EcoSpacing`; `ThemeData buildEcoTheme()`; `PhoneFrame({required Widget child})`; `DemoLayout({required Widget phone, required Widget panel})` which shows side-by-side when width ≥ 900 px, else phone full-width plus a draggable bottom sheet holding `panel`; `EcoCard({required Widget child, VoidCallback? onTap})`; `EcoButton.primary(label, onPressed)` and `EcoButton.secondary(...)`; `PointsChip(int points)` rendering `🍃 3,280` style with thousands separator; `DemoLabel()` rendering `示意`.
 
-- [ ] **Step 1: Write failing tests:** at 1280×800, `DemoLayout` finds both `phone` and `panel` side by side (`tester.getTopLeft(panel).dx > tester.getTopLeft(phone).dx`); at 360×740, panel is inside a `DraggableScrollableSheet`; `PointsChip(3280)` shows `3,280`.
-- [ ] **Step 2: Run** `flutter test test/widgets/demo_layout_test.dart` → FAIL.
-- [ ] **Step 3: Implement** tokens and widgets. Fonts: Noto Sans TC for all text, Noto Serif for the `EcoGarden` wordmark (google_fonts). Status bar shows `9:41` and icons like the reference.
-- [ ] **Step 4: Run** tests → PASS. Run `flutter run -d chrome`, compare with `design/reference/01_team_ui.jpg` (cream background, sage buttons, white rounded cards, soft shadow).
-- [ ] **Step 5: Commit** `feat: design tokens and demo layout`.
+- [x] **Step 1: Write failing tests:** at 1280×800, `DemoLayout` finds both `phone` and `panel` side by side (`tester.getTopLeft(panel).dx > tester.getTopLeft(phone).dx`); at 360×740, panel is inside a `DraggableScrollableSheet`; `PointsChip(3280)` shows `3,280`.
+- [x] **Step 2: Run** `flutter test test/widgets/demo_layout_test.dart` → FAIL.
+- [x] **Step 3: Implement** tokens and widgets. Fonts: Noto Sans TC for all text, Noto Serif for the `EcoGarden` wordmark (google_fonts). Status bar shows `9:41` and icons like the reference.
+- [x] **Step 4: Run** tests → PASS. Run `flutter run -d chrome`, compare with `design/reference/01_team_ui.jpg` (cream background, sage buttons, white rounded cards, soft shadow).
+- [x] **Step 5: Commit** `feat: design tokens and demo layout`.
 
 ### Task 3: Domain models and scenario loading
 
