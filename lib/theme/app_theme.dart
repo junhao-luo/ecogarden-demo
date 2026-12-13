@@ -64,3 +64,19 @@ TextStyle ecoWordmarkStyle({bool useGoogleFonts = true}) {
   );
   return useGoogleFonts ? GoogleFonts.notoSerif(textStyle: style) : style;
 }
+
+/// Tells widgets below the router whether Google Fonts may load
+/// (false in widget tests, which have no network).
+class EcoFontSwitch extends InheritedWidget {
+  const EcoFontSwitch({super.key, required this.useGoogleFonts, required super.child});
+
+  final bool useGoogleFonts;
+
+  static bool of(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<EcoFontSwitch>()?.useGoogleFonts ??
+      true;
+
+  @override
+  bool updateShouldNotify(EcoFontSwitch oldWidget) =>
+      oldWidget.useGoogleFonts != useGoogleFonts;
+}

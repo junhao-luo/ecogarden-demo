@@ -31,6 +31,10 @@ class AuthService {
 
   bool get usingFirebase => _firebase;
 
+  /// Google display name of the signed-in user; null offline or anonymous.
+  String? get displayName =>
+      _firebase ? FirebaseAuth.instance.currentUser?.displayName : null;
+
   /// 「以示範帳號開始」: anonymous sign-in, or `local-…` offline.
   Future<String> signInDemo() async {
     if (!_firebase) {

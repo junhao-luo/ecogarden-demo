@@ -1,4 +1,7 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+
+import 'router.dart';
 
 import 'theme/app_theme.dart';
 import 'theme/tokens.dart';
@@ -9,26 +12,29 @@ import 'widgets/eco_card.dart';
 import 'widgets/phone_frame.dart';
 import 'widgets/points_chip.dart';
 
-/// Root widget of the EcoGarden demo.
-class EcoGardenApp extends StatelessWidget {
+/// Root widget of the EcoGarden demo: phone frame + Demo Control Panel,
+/// with the router's screens inside the phone.
+class EcoGardenApp extends ConsumerWidget {
   const EcoGardenApp({super.key, this.useGoogleFonts = true});
 
   /// False in widget tests, which have no network to fetch fonts.
   final bool useGoogleFonts;
 
   @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
+  Widget build(BuildContext context, WidgetRef ref) {
+    return MaterialApp.router(
       title: 'EcoGarden 節能減碳花園',
       debugShowCheckedModeBanner: false,
       theme: buildEcoTheme(useGoogleFonts: useGoogleFonts),
-      home: Scaffold(
-        backgroundColor: EcoColors.background,
-        body: DemoLayout(
-          phone: PhoneFrame(
-            child: _PreviewHome(useGoogleFonts: useGoogleFonts),
+      routerConfig: ref.watch(routerProvider),
+      builder: (context, child) => EcoFontSwitch(
+        useGoogleFonts: useGoogleFonts,
+        child: Scaffold(
+          backgroundColor: EcoColors.background,
+          body: DemoLayout(
+            phone: PhoneFrame(child: child ?? const SizedBox.shrink()),
+            panel: const _PanelPlaceholder(),
           ),
-          panel: const _PanelPlaceholder(),
         ),
       ),
     );
@@ -36,10 +42,8 @@ class EcoGardenApp extends StatelessWidget {
 }
 
 /// Temporary home screen until Task 7 builds the real one.
-class _PreviewHome extends StatelessWidget {
-  const _PreviewHome({required this.useGoogleFonts});
-
-  final bool useGoogleFonts;
+class PreviewHome extends StatelessWidget {
+  const PreviewHome({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -51,7 +55,7 @@ class _PreviewHome extends StatelessWidget {
             const Icon(Icons.spa_outlined,
                 size: 22, color: EcoColors.primary),
             Text('EcoGarden',
-                style: ecoWordmarkStyle(useGoogleFonts: useGoogleFonts)),
+                style: ecoWordmarkStyle(useGoogleFonts: EcoFontSwitch.of(context))),
           ],
         ),
         const SizedBox(height: EcoSpacing.xl),
