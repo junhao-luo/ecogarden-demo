@@ -13,13 +13,13 @@ class DemoLabel extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: EcoColors.primarySoft,
         borderRadius: BorderRadius.all(Radius.circular(999)),
       ),
       child: Text(
         text,
-        style: const TextStyle(
+        style: TextStyle(
           fontSize: 12,
           height: 1.4,
           fontWeight: FontWeight.w500,

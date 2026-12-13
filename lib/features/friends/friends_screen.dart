@@ -60,7 +60,7 @@ class _FriendsScreenState extends ConsumerState<FriendsScreen> {
           const SizedBox(height: EcoSpacing.lg),
           _Section(children: [
             Row(children: [
-              const Icon(Icons.person_add_alt_1,
+              Icon(Icons.person_add_alt_1,
                   size: 28, color: EcoColors.primary),
               const SizedBox(width: 12),
               Expanded(
@@ -76,7 +76,7 @@ class _FriendsScreenState extends ConsumerState<FriendsScreen> {
                   ],
                 ),
               ),
-              const Icon(Icons.qr_code_2, size: 28, color: EcoColors.textMuted),
+              Icon(Icons.qr_code_2, size: 28, color: EcoColors.textMuted),
             ]),
           ]),
           _Header('加入好友'),
@@ -148,10 +148,10 @@ class _FriendsScreenState extends ConsumerState<FriendsScreen> {
                       onPressed: () => ref
                           .read(friendsControllerProvider.notifier)
                           .sendHeart(f.id),
-                      icon: const Icon(Icons.favorite,
-                          size: 18, color: Color(0xFFE0668A)),
+                      icon: Icon(Icons.favorite,
+                          size: 18, color: EcoColors.heart),
                       label: Text('${f.hearts}',
-                          style: const TextStyle(color: Color(0xFFE0668A))),
+                          style: TextStyle(color: EcoColors.heart)),
                     ),
                   ),
             ],
@@ -265,7 +265,7 @@ class _Row extends StatelessWidget {
                 ),
               ),
               if (onTap != null)
-                const Icon(Icons.chevron_right,
+                Icon(Icons.chevron_right,
                     size: 18, color: EcoColors.textMuted),
             ]),
           ),

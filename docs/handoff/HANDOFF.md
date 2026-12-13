@@ -28,6 +28,7 @@ Session rules the user set (still in force):
 | 8 Missions, streak, ranking, friends | done | a3faa9a |
 | 9 Bus matching API | done | 2d22077 |
 | 10 Walking classifier + API | done | aa645e1 |
+| — Dark mode (user request) | done | see git log |
 | 11 | **next** | |
 | 12–17 | not started | |
 
@@ -84,3 +85,5 @@ Folder `Eco Garden 3.xcodeproj/` (git-ignored, keep it on OneDrive, not in git).
 5. Vercel CLI: `npm i -g vercel && vercel login && vercel link` (project `junhao-luos-projects/ecogarden-demo`). Pushes to `main` deploy to https://ecogarden-demo.vercel.app.
 6. Claude Code plugins used: superpowers (executing-plans, test-driven-development), frontend-design, ecc (dart-flutter-patterns, make-interfaces-feel-better).
 7. Copy from OneDrive into the repo folder (both are git-ignored): `reference images/` and `Eco Garden 3.xcodeproj/`.
+
+Dark mode: `EcoColors` are getters over `EcoPalette.light/dark` (tokens.dart); never cache a color in a `const`. The 外觀 switch (`ThemeToggle`, lib/theme/theme_mode.dart) is in the panel placeholder; keep it in Task 16's real panel.

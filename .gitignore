@@ -24,3 +24,4 @@ ml/data/
 # Raw design drops (curated copies live in design/reference/)
 /reference images/
 /Eco Garden*.xcodeproj/
+.playwright-mcp/

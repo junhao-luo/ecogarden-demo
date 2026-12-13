@@ -3,22 +3,22 @@ import 'package:material_ui/material_ui.dart';
 
 import 'tokens.dart';
 
-/// ThemeData built from the EcoGarden tokens.
+/// ThemeData built from the active EcoGarden palette (light or dark).
 ///
 /// [useGoogleFonts] is false in widget tests, which have no network.
 ThemeData buildEcoTheme({bool useGoogleFonts = true}) {
-  const scheme = ColorScheme(
-    brightness: Brightness.light,
+  final scheme = ColorScheme(
+    brightness: EcoColors.palette.brightness,
     primary: EcoColors.primary,
-    onPrimary: Colors.white,
+    onPrimary: EcoColors.onPrimary,
     primaryContainer: EcoColors.primarySoft,
     onPrimaryContainer: EcoColors.primaryDark,
     secondary: EcoColors.primaryDark,
-    onSecondary: Colors.white,
+    onSecondary: EcoColors.onPrimary,
     tertiary: EcoColors.gold,
     onTertiary: EcoColors.text,
     error: EcoColors.danger,
-    onError: Colors.white,
+    onError: EcoColors.onPrimary,
     surface: EcoColors.surface,
     onSurface: EcoColors.text,
     onSurfaceVariant: EcoColors.textMuted,
@@ -45,7 +45,7 @@ ThemeData buildEcoTheme({bool useGoogleFonts = true}) {
     fontFamily: useGoogleFonts ? GoogleFonts.notoSansTc().fontFamily : null,
     dividerColor: EcoColors.divider,
     splashFactory: InkSparkle.splashFactory,
-    appBarTheme: const AppBarTheme(
+    appBarTheme: AppBarTheme(
       backgroundColor: EcoColors.surface,
       foregroundColor: EcoColors.primaryDark,
       elevation: 0,
@@ -56,7 +56,7 @@ ThemeData buildEcoTheme({bool useGoogleFonts = true}) {
 
 /// Style for the `EcoGarden` wordmark: Noto Serif 26/500.
 TextStyle ecoWordmarkStyle({bool useGoogleFonts = true}) {
-  const style = TextStyle(
+  final style = TextStyle(
     fontSize: 26,
     fontWeight: FontWeight.w500,
     color: EcoColors.primaryDark,

@@ -83,10 +83,10 @@ class _Hero extends StatelessWidget {
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(25),
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFFEDEBD4), Color(0xFFDBE0BF)],
+          colors: [EcoColors.heroStart, EcoColors.heroEnd],
         ),
       ),
       child: Row(
@@ -118,9 +118,9 @@ class _Hero extends StatelessWidget {
             width: 82,
             height: 82,
             decoration: BoxDecoration(
-                color: Colors.white.withValues(alpha: 0.56),
+                color: EcoColors.glass,
                 shape: BoxShape.circle),
-            child: const Icon(Icons.camera_outlined,
+            child: Icon(Icons.camera_outlined,
                 size: 38, color: EcoColors.primary),
           ),
         ],
@@ -172,7 +172,7 @@ class _ActionCard extends StatelessWidget {
                   ],
                 ),
               ),
-              const Icon(Icons.photo_camera_outlined,
+              Icon(Icons.photo_camera_outlined,
                   size: 18, color: EcoColors.primary),
             ],
           ),

@@ -73,3 +73,25 @@
 | 任務、成就 | 01 下排第三張（只留三個成就） |
 | 排行榜 | 01 左下（改成每週、依行動次數） |
 | 一天總結 | 新畫面，沿用卡片與點數樣式；可參考 04 中間的報告卡片 |
+
+## 深色模式（Dark mode）
+
+Added 2026-12-14. The Demo Control Panel has a 外觀 switch: 跟隨系統（default）/ 淺色 / 深色. Same token names as section 2, plus a few tokens that used to be hard-coded. Source of truth: `EcoPalette.light` / `EcoPalette.dark` in `lib/theme/tokens.dart`.
+
+| Token | 淺色 | 深色 | Use |
+|---|---|---|---|
+| `background` | `#F3F1E8` | `#161913` | 頁面底色 |
+| `surface` | `#FBFAF5` | `#21251D` | 卡片 |
+| `primary` | `#7C8F5E` | `#A3B784` | 主色、主要按鈕 |
+| `onPrimary` | `#FFFFFF` | `#1A2112` | 主要按鈕上的字 |
+| `primaryDark` | `#4F6141` | `#D5DFC3` | 標題、強調（深色模式變淺） |
+| `primarySoft` | `#E3E8D6` | `#323C28` | 次要按鈕、標籤底色 |
+| `text` | `#3E4436` | `#E7E9E0` | 內文 |
+| `textMuted` | `#8A8F80` | `#A0A596` | 說明文字 |
+| `divider` | `#E6E2D6` | `#363C2F` | 分隔線 |
+| `heart` | `#E0668A` | `#F08AA6` | 好友愛心 |
+| `heroStart` / `heroEnd` | `#EDEBD4` / `#DBE0BF` | `#2B3122` / `#39432C` | 首頁主視覺漸層 |
+| `glass` | white 56% | white 12% | 主視覺上的圓形底 |
+| `frameBorder` | `#E9E5D8` | `#3A4033` | 手機外框 |
+
+Shadows use `#4F6141` in light and black (3× alpha) in dark. Garden art (map and sprites) is the same in both modes.

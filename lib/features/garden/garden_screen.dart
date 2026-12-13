@@ -111,7 +111,7 @@ class _BuildingPicker extends StatelessWidget {
                   selectedColor: EcoColors.primary,
                   labelStyle: TextStyle(
                       color: b.id == selected
-                          ? Colors.white
+                          ? EcoColors.onPrimary
                           : EcoColors.primaryDark),
                   onSelected: (_) => onSelect(b.id),
                 ),
@@ -170,7 +170,7 @@ class _EmptyCollection extends StatelessWidget {
           color: EcoColors.surface, borderRadius: BorderRadius.circular(18)),
       child: Row(
         children: [
-          const CircleAvatar(
+          CircleAvatar(
             radius: 20,
             backgroundColor: EcoColors.primarySoft,
             child: Icon(Icons.auto_awesome, color: EcoColors.primary),
@@ -211,7 +211,7 @@ class _OwnedRow extends StatelessWidget {
           Expanded(
               child: Text(item.name,
                   style: Theme.of(context).textTheme.titleSmall)),
-          const Icon(Icons.check_circle, color: EcoColors.primary),
+          Icon(Icons.check_circle, color: EcoColors.primary),
         ],
       ),
     );

@@ -88,7 +88,7 @@ class _ModeTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final fg = selected ? Colors.white : EcoColors.primaryDark;
+    final fg = selected ? EcoColors.onPrimary : EcoColors.primaryDark;
     return Semantics(
       button: true,
       selected: selected,

@@ -75,7 +75,7 @@ class _ShopBody extends ConsumerWidget {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Icon(Icons.eco, size: 16, color: EcoColors.primary),
+                  Icon(Icons.eco, size: 16, color: EcoColors.primary),
                   const SizedBox(width: 4),
                   Text('${s.balance}',
                       style: text.titleSmall
@@ -145,7 +145,7 @@ class _ShopCard extends StatelessWidget {
                     style: text.bodySmall),
                 const SizedBox(height: 4),
                 Row(children: [
-                  const Icon(Icons.eco, size: 14, color: EcoColors.primary),
+                  Icon(Icons.eco, size: 14, color: EcoColors.primary),
                   const SizedBox(width: 3),
                   Text('${item.price}',
                       style: text.labelMedium
@@ -161,7 +161,7 @@ class _ShopCard extends StatelessWidget {
               style: FilledButton.styleFrom(
                 backgroundColor:
                     owned ? EcoColors.primarySoft : EcoColors.primary,
-                foregroundColor: owned ? EcoColors.primary : Colors.white,
+                foregroundColor: owned ? EcoColors.primary : EcoColors.onPrimary,
                 padding:
                     const EdgeInsets.symmetric(horizontal: 13, vertical: 9),
                 minimumSize: const Size(0, 36),

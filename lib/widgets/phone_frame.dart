@@ -58,21 +58,21 @@ class _Device extends StatelessWidget {
     return Container(
       width: PhoneFrame.width,
       height: PhoneFrame.height,
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: EcoColors.surface,
         borderRadius: outer,
         border: Border.fromBorderSide(
-          BorderSide(color: Color(0xFFE9E5D8), width: 1),
+          BorderSide(color: EcoColors.frameBorder, width: 1),
         ),
         boxShadow: [
           BoxShadow(
-            color: Color(0x1A4F6141),
+            color: EcoColors.shadow(0.1),
             offset: Offset(0, 24),
             blurRadius: 48,
             spreadRadius: -12,
           ),
           BoxShadow(
-            color: Color(0x0F4F6141),
+            color: EcoColors.shadow(0.06),
             offset: Offset(0, 2),
             blurRadius: 6,
           ),
@@ -97,7 +97,7 @@ class _StatusBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const SizedBox(
+    return SizedBox(
       height: 44,
       child: Padding(
         padding: EdgeInsets.fromLTRB(32, 12, 26, 0),
@@ -130,7 +130,7 @@ class _HomeIndicator extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const SizedBox(
+    return SizedBox(
       height: 28,
       child: Center(
         child: SizedBox(

@@ -21,7 +21,7 @@ class PointsChip extends StatelessWidget {
       excludeSemantics: true,
       child: Container(
         padding: const EdgeInsets.fromLTRB(12, 7, 14, 7),
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           color: EcoColors.surface,
           borderRadius: BorderRadius.all(Radius.circular(999)),
           boxShadow: EcoShadows.card,
@@ -29,11 +29,11 @@ class PointsChip extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.eco, size: 18, color: EcoColors.primary),
+            Icon(Icons.eco, size: 18, color: EcoColors.primary),
             const SizedBox(width: 6),
             Text(
               _thousands.format(points),
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.w600,
                 color: EcoColors.primaryDark,

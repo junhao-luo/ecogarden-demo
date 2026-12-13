@@ -54,13 +54,13 @@ class _StreakChip extends StatelessWidget {
     return Container(
       key: const ValueKey('streak-chip'),
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: EcoColors.surface,
         borderRadius: BorderRadius.all(Radius.circular(999)),
         boxShadow: EcoShadows.card,
       ),
       child: Row(mainAxisSize: MainAxisSize.min, children: [
-        const Icon(Icons.local_fire_department, size: 16, color: EcoColors.gold),
+        Icon(Icons.local_fire_department, size: 16, color: EcoColors.gold),
         const SizedBox(width: 4),
         Text('連續 $days 天',
             style: Theme.of(context).textTheme.labelLarge),

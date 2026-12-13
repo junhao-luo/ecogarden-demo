@@ -49,7 +49,7 @@ class _EcoButtonState extends State<EcoButton> {
     final primary = widget._kind == _EcoButtonKind.primary;
     final enabled = widget.onPressed != null;
     final bg = primary ? EcoColors.primary : EcoColors.primarySoft;
-    final fg = primary ? Colors.white : EcoColors.primaryDark;
+    final fg = primary ? EcoColors.onPrimary : EcoColors.primaryDark;
     const radius = BorderRadius.all(Radius.circular(EcoRadii.button));
 
     final label = Row(

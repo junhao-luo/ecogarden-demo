@@ -60,7 +60,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 32, 20, 28),
         children: [
-          const Icon(Icons.spa_outlined, size: 28, color: EcoColors.primary),
+          Icon(Icons.spa_outlined, size: 28, color: EcoColors.primary),
           Text('EcoGarden',
               textAlign: TextAlign.center,
               style: ecoWordmarkStyle(useGoogleFonts: EcoFontSwitch.of(context))),
@@ -94,10 +94,10 @@ class _Hero extends StatelessWidget {
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(25),
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFFEDEBD4), Color(0xFFDBE0BF)],
+          colors: [EcoColors.heroStart, EcoColors.heroEnd],
         ),
       ),
       child: Row(
@@ -112,10 +112,10 @@ class _Hero extends StatelessWidget {
             width: 82,
             height: 82,
             decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.56),
+              color: EcoColors.glass,
               shape: BoxShape.circle,
             ),
-            child: const Icon(Icons.local_florist_outlined,
+            child: Icon(Icons.local_florist_outlined,
                 size: 38, color: EcoColors.primary),
           ),
         ],

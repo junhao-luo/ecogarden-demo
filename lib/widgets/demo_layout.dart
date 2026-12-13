@@ -121,12 +121,12 @@ class _PanelSurface extends StatelessWidget {
       decoration: BoxDecoration(
         color: EcoColors.surface,
         borderRadius: borderRadius,
-        border: const Border.fromBorderSide(
+        border: Border.fromBorderSide(
           BorderSide(color: EcoColors.divider),
         ),
-        boxShadow: const [
+        boxShadow: [
           BoxShadow(
-            color: Color(0x184F6141),
+            color: EcoColors.shadow(0.094),
             offset: Offset(0, -2),
             blurRadius: 20,
           ),
@@ -142,7 +142,7 @@ class _GrabHandle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const SizedBox(
+    return SizedBox(
       height: 28,
       child: Center(
         child: SizedBox(

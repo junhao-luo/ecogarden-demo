@@ -74,7 +74,7 @@ class _PrivacyScreenState extends ConsumerState<PrivacyScreen> {
             ],
           ),
           const SizedBox(height: EcoSpacing.lg),
-          const Center(
+          Center(
             child: CircleAvatar(
               radius: 48,
               backgroundColor: EcoColors.primarySoft,

@@ -9,25 +9,26 @@ class EcoCard extends StatelessWidget {
     required this.child,
     this.onTap,
     this.padding = const EdgeInsets.all(EcoSpacing.lg),
-    this.color = EcoColors.surface,
+    this.color,
   });
 
   final Widget child;
   final VoidCallback? onTap;
   final EdgeInsetsGeometry padding;
-  final Color color;
+  /// Defaults to the palette's surface.
+  final Color? color;
 
   static const _radius = BorderRadius.all(Radius.circular(EcoRadii.card));
 
   @override
   Widget build(BuildContext context) {
     return DecoratedBox(
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         borderRadius: _radius,
         boxShadow: EcoShadows.card,
       ),
       child: Material(
-        color: color,
+        color: color ?? EcoColors.surface,
         borderRadius: _radius,
         clipBehavior: Clip.antiAlias,
         child: InkWell(

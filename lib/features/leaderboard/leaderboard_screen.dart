@@ -20,7 +20,7 @@ class LeaderboardScreen extends ConsumerWidget {
     final p = ref.watch(progressProvider).value;
     final text = Theme.of(context).textTheme;
     if (seed == null || p == null) {
-      return const Scaffold(
+      return Scaffold(
           backgroundColor: EcoColors.background,
           body: Center(child: CircularProgressIndicator()));
     }
@@ -74,7 +74,7 @@ class LeaderboardScreen extends ConsumerWidget {
                 for (var i = 0; i < rest.length; i++) ...[
                   _RankRow(entry: rest[i], rank: i + 4),
                   if (i < rest.length - 1)
-                    const Divider(
+                    Divider(
                         height: 1, indent: 62, color: EcoColors.divider),
                 ],
               ]),
@@ -128,7 +128,9 @@ class _Podium extends StatelessWidget {
             alignment: Alignment.center,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: entry.isMe ? EcoColors.primarySoft : const Color(0x80C9D3B5),
+              color: entry.isMe
+                  ? EcoColors.primarySoft
+                  : EcoColors.primarySoft.withValues(alpha: 0.6),
               border: Border.all(
                   color: entry.isMe ? EcoColors.primary : accent, width: 2),
             ),
