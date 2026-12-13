@@ -24,8 +24,9 @@ Session rules the user set (still in force):
 | 4 Carbon + points engine | done | 9242dae |
 | 5 Repository + sign-in | done (Firebase ecogarden-eac63 live) | d0e6282..754fd21 |
 | 6 Onboarding | done | 5fb893b |
-| 7 Home, garden, shop (iOS look) | **in progress**: art in assets/garden/, shop_items.json, garden domain, tab shell, 拍照/我的花園/商店 screens written; adding a sign-in redirect guard (tabs crashed with "Not signed in" when opened directly) | |
-| 8–17 | not started | |
+| 7 Home, garden, shop (iOS look) | done | f21aa95 |
+| 8 Missions, streak, ranking, friends | **next** | |
+| 9–17 | not started | |
 
 `docs/handoff/ledger.md` is a copy of the executing-plans ledger (the original lives in the git-ignored `.superpowers/sdd/2026-12-13-ecogarden-demo/progress.md`). On a new PC, recreate it with:
 `mkdir -p .superpowers/sdd/2026-12-13-ecogarden-demo && cp docs/handoff/ledger.md .superpowers/sdd/2026-12-13-ecogarden-demo/progress.md`

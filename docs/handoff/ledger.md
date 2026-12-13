@@ -42,3 +42,12 @@ Task 6: Ruling: EcoFontSwitch InheritedWidget (app_theme.dart) carries useGoogle
 Task 6: Ruling: privacy screen adds a 4th card 照片驗證後即刪除，只保留比對用的雜湊值 and keeps the design's 允許行程自動辨識 switch (UI only for now) — cost: switch not yet wired.
 Task 6: Ruling: /home shows the Task 2 PreviewHome until Task 7; added a test that 下一步 is disabled before choosing — cost: none.
 Task 6: complete (commits 613c93f..5fb893b, tests: bash -c 'flutter test && python -m pytest api_tests -q' → 7 passed in 0.08s)
+Task 7: Ruling: art = groupmate PNGs → assets/garden/<id>.png (≤384 px, 256-colour, 17–45 KB) + garden_map.jpg (1024 px, 156 KB) — PNG map was 1.5 MB — cost: slight colour banding.
+Task 7: Ruling: ShopItem.placement is a domain Placement(x,y,w,h) not dart:ui Rect, plus `layer` for the iOS draw order (buildings -1) — keeps domain UI-free — cost: none.
+Task 7: Ruling: no Wallet class; GardenState.balance(lifetime) replaces it (plan rewrite dropped Wallet) — cost: none.
+Task 7: Ruling: 我的花園 third metric is 累積綠幣 (lifetime points) instead of 累積減碳 kg — repository has no all-time action query yet; kg appears in the Task 16 summary — cost if wrong: add EcoRepository.allActions().
+Task 7: Ruling: home action cards are inert (snackbar 請用 Demo 控制面板進入這一步) until Tasks 13–15 route them — cost: none.
+Task 7: Ruling: 排行 and 好友 tabs are ComingSoon placeholders until Task 8.
+Task 7: Ruling: GardenController.buy/selectBuilding read state.requireValue (not `await future`, which hung under the widget-test fake clock); buttons only exist once data loaded — cost: none.
+Task 7: Ruling: added router redirect → /signin when no uid (AuthService.currentUid) — live site showed "Bad state: Not signed in" on a direct /#/shop link; test 'tabs redirect to sign-in' RED→GREEN — cost: none.
+Task 7: complete (commits 43bf33c..f21aa95, tests: bash -c 'flutter test && python -m pytest api_tests -q' → 7 passed in 0.16s)
