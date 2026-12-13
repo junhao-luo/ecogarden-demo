@@ -72,7 +72,7 @@ void main() {
     expect(find.text('本週排行'), findsOneWidget);
     expect(find.text('櫻花拱門'), findsOneWidget);
     expect(find.text('噴泉造景'), findsNWidgets(2));
-    // Penny has 2 passed actions: last place below 葉子 (2) by nickname.
+    // Penny has 2 passed actions: ties with 葉子 (2), sorted by nickname.
     expect(
         find.descendant(
             of: find.byKey(const ValueKey('rank-me')),

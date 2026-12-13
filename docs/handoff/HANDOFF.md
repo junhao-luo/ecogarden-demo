@@ -26,8 +26,9 @@ Session rules the user set (still in force):
 | 6 Onboarding | done | 5fb893b |
 | 7 Home, garden, shop (iOS look) | done | f21aa95 |
 | 8 Missions, streak, ranking, friends | done | a3faa9a |
-| 9 | **next** | |
-| 10–17 | not started | |
+| 9 Bus matching API | done | 2d22077 |
+| 10 | **next** | |
+| 11–17 | not started | |
 
 Task 8 notes for later tasks:
 - `clockProvider` (lib/features/missions/progress.dart) is the "now" for missions and ranking; the scripted day (Task 16) should override it. Invalidate `progressProvider` after every recorded action.

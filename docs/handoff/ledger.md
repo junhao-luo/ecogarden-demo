@@ -59,3 +59,5 @@ Task 8: Ruling: friend code = deterministic FNV hash of uid over the iOS alphabe
 Task 8: Ruling: no write to leaderboard/{week}/entries/{uid} in this task (brief doesn't ask) — pick up when actions are recorded (Task 9+/16) — cost if wrong: iOS users don't see web users in the ranking until then.
 Task 8: Ruling: added lib/features/missions/progress.dart (clockProvider + progressProvider), lib/features/friends/friends_controller.dart and test/features/leaderboard_screen_test.dart beyond the brief's file list — keeps screens small; clock is the hook Task 16 overrides.
 Task 8: complete (commits 7a31419..a3faa9a, tests: bash -c 'flutter test && python -m pytest api_tests -q' → 7 passed in 0.15s)
+Task 9: Ruling: requirements.txt left unchanged — it already holds only Pillow + imagehash, which is what the brief asks; match_bus.py adds its own dir to sys.path so `_lib` imports work on Vercel — cost if wrong: import error on deploy (check /api/match_bus after Ready).
+Task 9: complete (commits a81b580..2d22077, tests: bash -c 'flutter test && python -m pytest api_tests -q' → 13 passed in 0.09s)

@@ -254,9 +254,9 @@ requirements.txt (Python deps for Vercel Functions, repo root)
   - `POST /api/match_bus` body `{"user": [...], "buses": {...}}` → the dict as JSON. If `buses` is missing, load `assets/data/bus_positions.json` from the deployed bundle path; when env `TDX_CLIENT_ID` is set, a later optional task may fetch live positions.
 - Root `requirements.txt` holds only runtime deps (`Pillow`, `imagehash`). scikit-learn and m2cgen stay in `ml/requirements-dev.txt` so the Vercel bundle stays small. `vercel.json` includes `assets/data/**` in the function bundle.
 
-- [ ] **Step 1: Write failing tests** using the Task 3 fixtures: the bus trip matches `DEMO-25-01` with run ≥ 3; the same trace shifted by +400 m east fails with reason `GPS 軌跡與附近公車不符`; a trace with only 2 close points fails; points 90 s apart from every bus position are ignored.
-- [ ] **Step 2: Run** `pytest api_tests/test_bus_match.py -v` → FAIL. **Step 3: Implement.** **Step 4: Run** → PASS.
-- [ ] **Step 5: Commit** `feat: bus matching api`.
+- [x] **Step 1: Write failing tests** using the Task 3 fixtures: the bus trip matches `DEMO-25-01` with run ≥ 3; the same trace shifted by +400 m east fails with reason `GPS 軌跡與附近公車不符`; a trace with only 2 close points fails; points 90 s apart from every bus position are ignored.
+- [x] **Step 2: Run** `pytest api_tests/test_bus_match.py -v` → FAIL. **Step 3: Implement.** **Step 4: Run** → PASS.
+- [x] **Step 5: Commit** `feat: bus matching api`.
 
 ### Task 10: Walking classifier (random forest) and API
 
