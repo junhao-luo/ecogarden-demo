@@ -31,8 +31,10 @@ Session rules the user set (still in force):
 | — Dark mode (user request) | done | see git log |
 | 11 Duplicate-photo API | done | 10d2bda |
 | 11b Live TDX bus data (user request) | code done; waiting on TDX keys (Human step) | see git log |
-| 12 | **next** | |
-| 13–17 | not started | |
+| 12 AI service (Gemini gemini-3.8-flash + offline) | done | 5d2aaff |
+| 13 Route comparison | done | see git log |
+| 14 | **next** | |
+| 15–17 | not started | |
 
 Task 8 notes for later tasks:
 - `clockProvider` (lib/features/missions/progress.dart) is the "now" for missions and ranking; the scripted day (Task 16) should override it. Invalidate `progressProvider` after every recorded action.
