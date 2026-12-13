@@ -21,8 +21,9 @@ Session rules the user set (still in force):
 | 3 Scenario model + fixtures | done | b7d3aaf |
 | 4 Carbon + points engine | done | 9242dae |
 | 5 Repository + sign-in | done (Firebase ecogarden-eac63 live) | d0e6282..754fd21 |
-| 6 Onboarding | **next** | |
-| 6–17 | not started | |
+| 6 Onboarding | done | see ledger |
+| 7 Home, garden, shop (iOS look) | **next** | |
+| 8–17 | not started | |
 
 `docs/handoff/ledger.md` is a copy of the executing-plans ledger (the original lives in the git-ignored `.superpowers/sdd/2026-12-13-ecogarden-demo/progress.md`). On a new PC, recreate it with:
 `mkdir -p .superpowers/sdd/2026-12-13-ecogarden-demo && cp docs/handoff/ledger.md .superpowers/sdd/2026-12-13-ecogarden-demo/progress.md`

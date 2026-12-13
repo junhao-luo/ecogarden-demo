@@ -36,3 +36,9 @@ Plan: Ruling: keep DESIGN.md tokens (iOS forest #6E7D57/canvas #F6F2E9 are withi
 Plan: Ruling: proposal PDF stays in the repo (user, 2026-12-13); docs/IOS_SETUP.md is zh-TW for the classmate — cost: none.
 Task 5: live check — anonymous sign-up 200, own users/{uid} write 200, other user read 403, leaderboard read allowed (404 empty); test user deleted. Google popup + authorized domain not browser-tested.
 Task 5: complete (commits b183f14..754fd21, tests: bash -c 'flutter test && python -m pytest api_tests -q' → 7 passed in 0.18s)
+Task 6: Ruling: baseline options are 機車 汽車 公車 步行 (SPEC §3.2 + brief) although design 03 shows YouBike instead of 汽車 — YouBike is comparison-only per SPEC §3.3 — cost: none.
+Task 6: Ruling: new profile starts points 0, streakDays 0, onLeaderboard true; nickname = Google displayName else 'Penny'; returning consented users skip to /home — scenario has no seed; Task 16 seeds the 5-day streak — cost if wrong: one default.
+Task 6: Ruling: EcoFontSwitch InheritedWidget (app_theme.dart) carries useGoogleFonts below MaterialApp.router; tokens.dart already owns the name EcoFonts — cost: none.
+Task 6: Ruling: privacy screen adds a 4th card 照片驗證後即刪除，只保留比對用的雜湊值 and keeps the design's 允許行程自動辨識 switch (UI only for now) — cost: switch not yet wired.
+Task 6: Ruling: /home shows the Task 2 PreviewHome until Task 7; added a test that 下一步 is disabled before choosing — cost: none.
+Task 6: complete (commits 613c93f..5fb893b, tests: bash -c 'flutter test && python -m pytest api_tests -q' → 7 passed in 0.08s)
