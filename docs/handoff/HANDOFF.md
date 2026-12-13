@@ -5,7 +5,9 @@ Read this first when resuming on any PC. It replaces the Claude Code chat histor
 ## How to resume with Claude Code
 Open the repo folder and say:
 
-> Read CLAUDE.md, docs/handoff/HANDOFF.md and docs/handoff/ledger.md, then continue the plan with superpowers:executing-plans. Same session rules as before.
+> Read CLAUDE.md, docs/handoff/HANDOFF.md, docs/handoff/ledger.md and the team proposal PDF `人工智慧技術與應用學士學位學程_一起吃老井_簡易提案書.pdf` (repo root), then continue the plan with superpowers:executing-plans. Same session rules as before.
+
+**Always read the proposal PDF at the start of a session.** It is the team's competition proposal (提案書): the product vision the judges will compare the demo against. `docs/SPEC.md` is the demo's source of truth for behaviour; use the PDF for intent, wording and claims, and flag any conflict between the two to the user instead of picking one silently. The PDF stays in the repo (user decision).
 
 Session rules the user set (still in force):
 - Execute `docs/superpowers/plans/2026-12-13-ecogarden-demo.md` task by task. After EACH task: run tests, commit, push to `main`, report the Vercel status, then wait for "continue".
@@ -21,8 +23,8 @@ Session rules the user set (still in force):
 | 3 Scenario model + fixtures | done | b7d3aaf |
 | 4 Carbon + points engine | done | 9242dae |
 | 5 Repository + sign-in | done (Firebase ecogarden-eac63 live) | d0e6282..754fd21 |
-| 6 Onboarding | done | see ledger |
-| 7 Home, garden, shop (iOS look) | **next** | |
+| 6 Onboarding | done | 5fb893b |
+| 7 Home, garden, shop (iOS look) | **in progress**: art in assets/garden/, shop_items.json, garden domain, tab shell, 拍照/我的花園/商店 screens written; adding a sign-in redirect guard (tabs crashed with "Not signed in" when opened directly) | |
 | 8–17 | not started | |
 
 `docs/handoff/ledger.md` is a copy of the executing-plans ledger (the original lives in the git-ignored `.superpowers/sdd/2026-12-13-ecogarden-demo/progress.md`). On a new PC, recreate it with:
@@ -53,6 +55,11 @@ Folder `Eco Garden 3.xcodeproj/` (git-ignored, keep it on OneDrive, not in git).
 - Garden: 1 plot per 1000 g; shop of 15 decorations 120–1400; friends via 6-char codes + hearts.
 - Local only (SwiftData `CarbonRecord`, AppStorage); rankings/friends are hard-coded demo data; no network, no AI verification, no walking, no GPS bus matching.
 - Art: 16 PNGs (GardenMap, Cabin, Sakura, Fountain, …) ~1–2.5 MB each, style matches DESIGN.md.
+
+## Docs added this session
+- `README.md`: product showcase. The old setup README is now `docs/SETUP.md`.
+- `docs/BACKEND.md`: shared Firestore data model (web + iOS).
+- `docs/IOS_SETUP.md`: step-by-step guide (zh-TW) for the classmate connecting the iOS app; they have not done it yet.
 
 ## Notes carried forward
 - Task 17: bundle Noto Sans TC / Noto Serif TC under `assets/google_fonts/` so the offline demo keeps CJK glyphs.

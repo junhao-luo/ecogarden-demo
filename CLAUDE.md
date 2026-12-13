@@ -4,6 +4,8 @@
 A Flutter Web demo of the EcoGarden 節能減碳花園 app for the FCU U-Impact × AI competition finals. Judges click through one scripted day of a student: AI route comparison, bus ride verification, walking detection, own-container and own-tumbler photo checks, then garden, missions, streak and leaderboard.
 
 - Spec: `docs/SPEC.md` (Chinese, source of truth for behavior)
+- Proposal: `人工智慧技術與應用學士學位學程_一起吃老井_簡易提案書.pdf` (repo root, the team's competition proposal). Read it at the start of every session; flag conflicts with SPEC to the human.
+- Session handoff: `docs/handoff/HANDOFF.md` and `docs/handoff/ledger.md`
 - Plan: `docs/superpowers/plans/2026-12-13-ecogarden-demo.md` (work task by task, check boxes as you go)
 - Design: `docs/DESIGN.md` + images in `design/reference/`
 

@@ -1,0 +1,218 @@
+{
+ "source": "Shared with the EcoGarden iOS app (prices = iOS grams / 10, in points)",
+ "version": "2026-12-13",
+ "map": "assets/garden/garden_map.jpg",
+ "landEveryPoints": 100,
+ "items": [
+  {
+   "id": "fern",
+   "name": "蕨類小叢",
+   "asset": "assets/garden/fern.png",
+   "price": 12,
+   "isBuilding": false,
+   "placement": {
+    "x": 0.43,
+    "y": 0.49,
+    "w": 0.15,
+    "h": 0.15
+   },
+   "layer": 2
+  },
+  {
+   "id": "lavender",
+   "name": "薰衣草叢",
+   "asset": "assets/garden/lavender.png",
+   "price": 18,
+   "isBuilding": false,
+   "placement": {
+    "x": 0.43,
+    "y": 0.61,
+    "w": 0.18,
+    "h": 0.16
+   },
+   "layer": 7
+  },
+  {
+   "id": "bluebell",
+   "name": "風鈴草花叢",
+   "asset": "assets/garden/bluebell.png",
+   "price": 22,
+   "isBuilding": false,
+   "placement": {
+    "x": 0.55,
+    "y": 0.62,
+    "w": 0.16,
+    "h": 0.15
+   },
+   "layer": 1
+  },
+  {
+   "id": "hydrangea",
+   "name": "繡球花圃",
+   "asset": "assets/garden/hydrangea.png",
+   "price": 26,
+   "isBuilding": false,
+   "placement": {
+    "x": 0.48,
+    "y": 0.8,
+    "w": 0.18,
+    "h": 0.16
+   },
+   "layer": 8
+  },
+  {
+   "id": "sunflower",
+   "name": "向日葵花圃",
+   "asset": "assets/garden/sunflower.png",
+   "price": 30,
+   "isBuilding": false,
+   "placement": {
+    "x": 0.31,
+    "y": 0.59,
+    "w": 0.19,
+    "h": 0.2
+   },
+   "layer": 0
+  },
+  {
+   "id": "sakura",
+   "name": "櫻花樹",
+   "asset": "assets/garden/sakura.png",
+   "price": 30,
+   "isBuilding": false,
+   "placement": {
+    "x": 0.7,
+    "y": 0.3,
+    "w": 0.3,
+    "h": 0.31
+   },
+   "layer": 9
+  },
+  {
+   "id": "jasmine",
+   "name": "茉莉花叢",
+   "asset": "assets/garden/jasmine.png",
+   "price": 36,
+   "isBuilding": false,
+   "placement": {
+    "x": 0.42,
+    "y": 0.86,
+    "w": 0.16,
+    "h": 0.14
+   },
+   "layer": 3
+  },
+  {
+   "id": "ginkgo",
+   "name": "銀杏小樹",
+   "asset": "assets/garden/ginkgo.png",
+   "price": 42,
+   "isBuilding": false,
+   "placement": {
+    "x": 0.5,
+    "y": 0.31,
+    "w": 0.18,
+    "h": 0.23
+   },
+   "layer": 6
+  },
+  {
+   "id": "fountain",
+   "name": "噴水池",
+   "asset": "assets/garden/fountain.png",
+   "price": 50,
+   "isBuilding": false,
+   "placement": {
+    "x": 0.73,
+    "y": 0.65,
+    "w": 0.34,
+    "h": 0.31
+   },
+   "layer": 10
+  },
+  {
+   "id": "maple",
+   "name": "迷你楓樹",
+   "asset": "assets/garden/maple.png",
+   "price": 52,
+   "isBuilding": false,
+   "placement": {
+    "x": 0.88,
+    "y": 0.46,
+    "w": 0.18,
+    "h": 0.23
+   },
+   "layer": 4
+  },
+  {
+   "id": "swing",
+   "name": "花藤盪鞦韆",
+   "asset": "assets/garden/swing.png",
+   "price": 65,
+   "isBuilding": false,
+   "placement": {
+    "x": 0.18,
+    "y": 0.67,
+    "w": 0.24,
+    "h": 0.24
+   },
+   "layer": 5
+  },
+  {
+   "id": "cabin",
+   "name": "小木屋",
+   "asset": "assets/garden/cabin.png",
+   "price": 80,
+   "isBuilding": true,
+   "placement": {
+    "x": 0.3,
+    "y": 0.31,
+    "w": 0.37,
+    "h": 0.36
+   },
+   "layer": -1
+  },
+  {
+   "id": "greenhouse",
+   "name": "玻璃花房",
+   "asset": "assets/garden/greenhouse.png",
+   "price": 100,
+   "isBuilding": true,
+   "placement": {
+    "x": 0.3,
+    "y": 0.31,
+    "w": 0.39,
+    "h": 0.36
+   },
+   "layer": -1
+  },
+  {
+   "id": "pavilion",
+   "name": "日式庭園亭",
+   "asset": "assets/garden/pavilion.png",
+   "price": 120,
+   "isBuilding": true,
+   "placement": {
+    "x": 0.3,
+    "y": 0.31,
+    "w": 0.34,
+    "h": 0.31
+   },
+   "layer": -1
+  },
+  {
+   "id": "treehouse",
+   "name": "森林樹屋",
+   "asset": "assets/garden/treehouse.png",
+   "price": 140,
+   "isBuilding": true,
+   "placement": {
+    "x": 0.3,
+    "y": 0.31,
+    "w": 0.35,
+    "h": 0.41
+   },
+   "layer": -1
+  }
+ ]
+}

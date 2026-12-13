@@ -31,6 +31,10 @@ class AuthService {
 
   bool get usingFirebase => _firebase;
 
+  /// Uid of whoever is signed in now, or null.
+  String? get currentUid =>
+      _firebase ? FirebaseAuth.instance.currentUser?.uid : _localUid;
+
   /// Google display name of the signed-in user; null offline or anonymous.
   String? get displayName =>
       _firebase ? FirebaseAuth.instance.currentUser?.displayName : null;

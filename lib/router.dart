@@ -1,14 +1,27 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart' show Widget;
 
-import 'app.dart';
+import 'data/auth_service.dart';
+import 'features/garden/garden_screen.dart';
+import 'features/home/home_screen.dart';
 import 'features/onboarding/baseline_screen.dart';
 import 'features/onboarding/privacy_screen.dart';
 import 'features/onboarding/sign_in_screen.dart';
+import 'features/shell/coming_soon.dart';
+import 'features/shell/tab_shell.dart';
+import 'features/shop/shop_screen.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
   final router = GoRouter(
     initialLocation: '/signin',
+    // Every tab needs a signed-in user; deep links go through sign-in first.
+    redirect: (_, state) {
+      final path = state.uri.path;
+      final open = path == '/signin' || path.startsWith('/onboarding');
+      if (open || ref.read(authServiceProvider).currentUid != null) return null;
+      return '/signin';
+    },
     routes: [
       GoRoute(path: '/signin', builder: (_, _) => const SignInScreen()),
       GoRoute(
@@ -17,9 +30,21 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
           path: '/onboarding/privacy',
           builder: (_, _) => const PrivacyScreen()),
-      GoRoute(path: '/home', builder: (_, _) => const PreviewHome()),
+      StatefulShellRoute.indexedStack(
+        builder: (_, _, shell) => TabShell(shell: shell),
+        branches: [
+          _tab('/home', const HomeScreen()),
+          _tab('/garden', const GardenScreen()),
+          _tab('/ranking', const ComingSoonScreen(title: '本週排行')),
+          _tab('/friends', const ComingSoonScreen(title: '好友')),
+          _tab('/shop', const ShopScreen()),
+        ],
+      ),
     ],
   );
   ref.onDispose(router.dispose);
   return router;
 });
+
+StatefulShellBranch _tab(String path, Widget screen) => StatefulShellBranch(
+    routes: [GoRoute(path: path, builder: (_, _) => screen)]);

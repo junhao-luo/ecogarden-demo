@@ -6,6 +6,7 @@ import '../../data/auth_service.dart';
 import '../../theme/app_theme.dart';
 import '../../theme/tokens.dart';
 import '../../widgets/eco_button.dart';
+import '../garden/garden_controller.dart';
 import 'onboarding_draft.dart';
 
 /// 登入: demo account (anonymous) or optional Google sign-in.
@@ -35,6 +36,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
       ref
           .read(onboardingDraftProvider.notifier)
           .signedIn(uid, nickname: auth.displayName);
+      ref.invalidate(gardenControllerProvider);
       final existing = await ref.read(repositoryProvider).profile();
       if (!mounted) return;
       context.go(existing != null && existing.consented
