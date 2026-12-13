@@ -1,5 +1,1 @@
-{
-  "firestore": {
-    "rules": "firestore.rules"
-  }
-}
+{"firestore":{"rules":"firestore.rules"},"flutter":{"platforms":{"dart":{"lib/firebase_options.dart":{"projectId":"ecogarden-eac63","configurations":{"ios":"1:82308858319:ios:5a21297cad88c24af212ba","web":"1:82308858319:web:8bc26130b02f8aa9f212ba"}}}}}}

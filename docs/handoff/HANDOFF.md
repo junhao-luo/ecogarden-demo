@@ -20,7 +20,7 @@ Session rules the user set (still in force):
 | 2 Design tokens + layout | done | 9b841e5 |
 | 3 Scenario model + fixtures | done | b7d3aaf |
 | 4 Carbon + points engine | done | 9242dae |
-| 5 Repository + sign-in | **next — blocked on 3 decisions below** | |
+| 5 Repository + sign-in | code done; **waiting on human Firebase step** (see docs/BACKEND.md §1) | d0e6282 |
 | 6–17 | not started | |
 
 `docs/handoff/ledger.md` is a copy of the executing-plans ledger (the original lives in the git-ignored `.superpowers/sdd/2026-12-13-ecogarden-demo/progress.md`). On a new PC, recreate it with:
@@ -30,7 +30,10 @@ Session rules the user set (still in force):
 - Emission factors (user-supplied): MOENV 碳足跡資訊網 CFP_P_02, version 2026-02-10 — scooter 0.095, bus 0.077 (0.0767), car 0.115 kg CO2e/pkm; walk/youbike 0. In `assets/data/emission_factors.json`.
 - The user wants the web demo and the groupmate's SwiftUI app to **share one backend** (same Firebase project + the Vercel `/api` endpoints).
 
-## Open decisions (ask the user before Task 5)
+## Decisions made 2026-12-13 (were open)
+All three below: **yes**. Also: web demo takes the iOS app's look (5 tabs 拍照/我的花園/排行/好友/商店, iOS garden scene and shop), keeps the scripted day + verification. Prices = iOS ÷ 10 in points. See the plan's Task 7/8 notes and ledger `Plan: Ruling` lines. Groupmate guide: `docs/BACKEND.md`.
+
+### Former open decisions
 1. Make points (walk 20, bus 40, container 15, tumbler 15, cap 200/day) the single shared currency, shown as 綠幣 in both apps? (Recommended.)
 2. Should the iOS app also verify photos with Gemini (Firebase AI Logic has an iOS SDK) and call `/api` duplicate-hash check before awarding? (Recommended.)
 3. May the groupmate's 16 garden illustrations be copied (resized ~100 KB each) into `assets/garden/`? Groupmate must agree.

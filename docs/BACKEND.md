@@ -21,7 +21,7 @@ Everything here is on free plans (Firebase Spark, Gemini Developer API free tier
 4. **Start Firebase.** In the `App` struct: `init() { FirebaseApp.configure() }`.
 5. **Sign in with Google**, not only anonymously. Anonymous uids differ on every device, so only Google sign-in links the same student across the web demo and the phone.
 6. **Replace local storage.** Move `CarbonRecord` (SwiftData) and the `@AppStorage` values to the Firestore documents in section 3. Keep SwiftData only as a cache if you like.
-7. **Switch the currency** to the shared points in section 4. 綠幣 = points, not grams. Keep showing grams of CO2 as a separate statistic if you want, but use the factors in section 5.
+7. **Switch the currency** to the shared points in section 4. 綠幣 = points, not grams; the shop and land use the point values in section 3. Remove the bus km stepper: a bus ride earns points only after it is verified. Show kg CO2 saved only as a statistic, using the factors in section 5.
 8. **Verify photos** with Gemini and the duplicate check before awarding points (section 6). Camera only, no photo library, never upload or store the photo itself.
 9. **Mark the source.** Every action you write has `"source": "ios"`.
 
@@ -39,7 +39,7 @@ Times in `at` are local Taiwan wall time written as ISO-8601 without offset, e.g
 | points | int | `55` (綠幣 balance) |
 | streakDays | int | `3` |
 | onLeaderboard | bool | `true` |
-| friendCode | string, optional | `"K7P2QX"` (6 characters, iOS friends feature) |
+| friendCode | string, optional | `"K7P2QX"` (6 characters, iOS friends feature). Profiles are private, so friend lookup by code is not supported by the rules yet; both apps show demo friends labelled 示意. |
 
 ### `users/{uid}/actions/{id}` — one low-carbon action
 | field | type | example |
@@ -57,18 +57,21 @@ Times in `at` are local Taiwan wall time written as ISO-8601 without offset, e.g
 | createdAt | server timestamp | `FieldValue.serverTimestamp()` |
 
 ### `users/{uid}/garden/state` — garden
-The web app's grid is 10 × 10; `cells` maps cell index (`row*10+col`, as a string key) to an item id. Optional fields for the iOS shop:
+Same model as the iOS app today: one garden map, owned decorations drawn at fixed spots, one active building.
 | field | type | example |
 |---|---|---|
-| cells | map string → string | `{"0": "sakura", "11": "cabin"}` |
-| ownedDecorationIds | array of string, optional | `["sakura", "fountain"]` |
-| spentPoints | int, optional | `1520` |
-| selectedBuildingId | string, optional | `"cabin"` |
+| ownedDecorationIds | array of string | `["fern", "sakura", "cabin"]` |
+| selectedBuildingId | string or null | `"cabin"` (one of `cabin` `greenhouse` `pavilion` `treehouse`) |
+| spentPoints | int | `42` |
 
-Item ids are the lower-case names of the shared garden art in `assets/garden/` (e.g. `cabin`, `sakura`, `fountain`).
+- Balance (可用綠幣) = `users/{uid}.points` − `spentPoints`. `points` is lifetime points earned.
+- Land (土地) = `1 + points / 100` (integer division).
+- Decoration ids, names, prices and map positions come from `assets/data/shop_items.json` in this repo. Both apps use that file, so copy it into the iOS bundle instead of hard-coding prices.
+- Prices are the iOS prices ÷ 10, in points: fern 12, lavender 18, bluebell 22, hydrangea 26, sunflower 30, sakura 30, jasmine 36, ginkgo 42, fountain 50, maple 52, swing 65, cabin 80, greenhouse 100, pavilion 120, treehouse 140.
+- Buying: check `balance >= price` and not already owned, then add the id, add the price to `spentPoints`, and select it if it is a building. Use a Firestore transaction.
 
 ### `leaderboard/{week}/entries/{uid}` — weekly ranking
-`week` is the ISO week, e.g. `2026-W51`. Ranked by `actions` (passed actions this week), ties by nickname.
+`week` is the ISO week, e.g. `2026-W51`. Ranked by `actions` (passed actions this week), ties by nickname. **The iOS 排行 tab changes from monthly grams to this weekly ranking** (title 本週排行, values `N 次`).
 | field | type | example |
 |---|---|---|
 | nickname | string | `"Penny"` |

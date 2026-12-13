@@ -50,7 +50,7 @@ lib/
   domain/carbon.dart             EmissionFactors, CarbonCalculator
   domain/points.dart             PointsRules
   domain/missions.dart           MissionTracker, StreakTracker, Achievements
-  domain/garden.dart             GardenState, ShopItem, placement rules
+  domain/garden.dart             GardenState, ShopItem, buy/balance/land rules
   domain/leaderboard.dart        weekly ranking
   scenario/scenario.dart         ScenarioStep, Scenario (loaded from JSON)
   scenario/demo_clock.dart       simulated clock
@@ -66,11 +66,11 @@ lib/
   services/api_client.dart       calls /api/* with offline fallbacks
   services/route_planner.dart    builds RouteOption list from fixtures
   features/onboarding/  home/  garden/  route/  camera/  bus_trip/  walk/
-  features/missions/  leaderboard/  summary/  demo_panel/
+  features/shell/  shop/  friends/  missions/  leaderboard/  summary/  demo_panel/
 assets/
   data/emission_factors.json  scenario_day.json  route_options.json
   data/stops.json  bus_positions.json  gps_bus_trip.json  gps_walk.json
-  data/leaderboard_seed.json  shop_items.json  offline_ai.json
+  data/leaderboard_seed.json  friends_seed.json  shop_items.json  offline_ai.json
   photos/  garden/  fonts/ (none: google_fonts)
 api/
   match_bus.py  classify_trip.py  photo_hash.py
@@ -194,32 +194,38 @@ requirements.txt (Python deps for Vercel Functions, repo root)
 - Produces: routes `/signin`, `/onboarding/baseline`, `/onboarding/privacy`, `/home`; `final routerProvider = Provider<GoRouter>`.
 
 - [ ] **Step 1: Write failing widget test:** tap `以示範帳號開始` → baseline screen shows four options `機車 汽車 公車 步行`; choose `機車`, tap `下一步` → privacy screen with text containing `定位` and `照片驗證後即刪除`; tap `同意並開始` → `/home`, and the saved profile has `baseline == TransportMode.scooter`, `consented == true`, `nickname == 'Penny'`.
-- [ ] **Step 2: Run** → FAIL. **Step 3: Implement** following `design/reference/03_onboarding_shop.jpg` (left and middle screens). **Step 4: Run** → PASS.
+- [ ] **Step 2: Run** → FAIL. **Step 3: Implement** following `design/reference/03_onboarding_shop.jpg` (left and middle screens), styled with the iOS app's cards, hero gradient and canvas background (see Task 7 note). **Step 4: Run** → PASS.
 - [ ] **Step 5: Commit** `feat: onboarding flow`.
 
-### Task 7: Home and garden
+### Task 7: Home, garden and shop (iOS look)
+
+> Changed 2026-12-13: the user chose "same look as the groupmate's iOS app, keep the demo". Copy the iOS layout, cards, palette feel and art (`Eco Garden 3.xcodeproj/Eco Garden/4.CaptureView.swift`, git-ignored); keep this plan's verification logic. The 10 × 10 cell grid is replaced by the iOS garden scene.
 
 **Files:**
-- Create: `lib/domain/garden.dart`, `assets/data/shop_items.json`, `lib/features/home/home_screen.dart`, `lib/features/garden/garden_grid.dart`, `lib/features/garden/garden_screen.dart`, `lib/features/garden/shop_sheet.dart`, `assets/garden/*.png`
+- Create: `lib/domain/garden.dart`, `assets/data/shop_items.json`, `lib/features/shell/tab_shell.dart`, `lib/features/home/home_screen.dart`, `lib/features/garden/garden_scene.dart`, `lib/features/garden/garden_screen.dart`, `lib/features/shop/shop_screen.dart`, `assets/garden/*.png`
 - Test: `test/domain/garden_test.dart`, `test/features/garden_screen_test.dart`
 
 **Interfaces:**
 - Produces:
-  - `class ShopItem { final String id, name, category, asset; final int price; }` categories `植物 裝飾 建築 地景`.
-  - `class GardenState { final int size = 10; final Map<int, String> cells; GardenState place(int cell, ShopItem item); bool isFree(int cell); Map<String,dynamic> toJson(); factory GardenState.fromJson(...); static GardenState starter(); }` cell index = row*10+col. `place` on an occupied cell throws `StateError`.
-  - `class Wallet { int points; Wallet spend(int price); }` throws when insufficient.
-  - `HomeScreen` with three big action buttons `步行 搭公車 自備杯具`, the garden preview, `PointsChip`, level bar, bottom tabs `首頁 任務 商店 我的`.
-- Garden art: isometric-style PNG sprites with transparent background. Use the prompts in `docs/DESIGN.md` §5 to generate them, or a CC0 pack from kenney.nl; save as `assets/garden/<id>.png`. Until art exists, `GardenGrid` draws a colored rounded tile with the item's first character.
+  - `class ShopItem { final String id, name, asset; final int price; final bool isBuilding; final Rect? placement; }` loaded from `shop_items.json`. The 15 iOS decorations with iOS ids and names; **price = iOS price ÷ 10 in points** (fern 12 … treehouse 140). `placement` = the iOS `GardenScene` fractions (center x, center y, width, height of the square map); buildings share center (0.30, 0.31) with their own size.
+  - `class GardenState { final Set<String> ownedIds; final String? selectedBuildingId; final int spentPoints; GardenState buy(ShopItem item, {required int lifetimePoints}); GardenState selectBuilding(String id); int balance(int lifetimePoints); static int landCount(int lifetimePoints); Map<String,dynamic> toJson(); factory GardenState.fromJson(...); static const starter; }`. `buy` throws `StateError` when already owned or `balance < price`; buying a building selects it. `landCount = 1 + lifetimePoints ~/ 100`. `UserProfile.points` is lifetime points; balance = points − spentPoints (same as iOS lifetime − spent).
+  - `TabShell`: bottom tabs exactly like iOS `MainTabView`: `拍照` (/home), `我的花園` (/garden), `排行` (/ranking), `好友` (/friends), `商店` (/shop); tint forest, bar background canvas.
+  - `HomeScreen` (拍照 tab) = iOS `CaptureView` look: hero card `把綠色選擇\n種進你的花園` / `為環保行動拍照，立即獲得綠幣。` / `只使用相機，不會開啟圖庫`; header row with `PointsChip`; `記錄一項行動` with cards `環保杯` `環保餐盒` (2-column) and full-width `搭公車`, `步行`, each showing its points (`+15 綠幣` etc.); then a `今日任務` card and streak (Task 8). No km stepper and no instant award: cards open the verified flows of Tasks 13–15.
+  - `GardenScreen` = iOS `GardenView`: square `GardenMap` with owned decorations at their placements, `10 × 10` and `N 塊地` capsules, building-style picker when >1 building owned, metrics `土地 N 塊` / `可用綠幣 N` / `累積減碳 N kg`, `花園收藏` list.
+  - `ShopScreen` = iOS `ShopView`: `讓花園更像你的樣子`, balance capsule, 105-px cards with art, `購買` / `已擁有`, alert `綠幣不足`.
+- Garden art: the groupmate's 16 PNGs (permission given 2026-12-13), resized to ≤ 1024 px and ~100 KB each, saved as `assets/garden/<id>.png` (`garden_map.png` for the background).
 
-- [ ] **Step 1: Write failing tests:** `GardenState.starter().place(55, tree)` makes `isFree(55) == false`; placing again on 55 throws; `Wallet(100).spend(120)` throws; widget: open shop, buy `臺灣欒樹` (price 60), tap cell, points drop by 60 and the cell shows the item.
-- [ ] **Step 2: Run** → FAIL. **Step 3: Implement** (`CustomPainter` for the diamond grid, sprites drawn over it, tap → cell via inverse isometric transform). **Step 4: Run** → PASS.
-- [ ] **Step 5: Commit** `feat: home and garden`.
+- [ ] **Step 1: Write failing tests:** `GardenState.starter.buy(fern, lifetimePoints: 90)` gives balance 78 and owns `fern`; buying `fern` again throws; buying `treehouse` (140) with 90 throws; buying `cabin` selects it; `landCount(250) == 3`; widget: in 商店 buy `蕨類小叢`, balance capsule drops by 12, and 我的花園 shows the fern sprite.
+- [ ] **Step 2: Run** → FAIL. **Step 3: Implement.** **Step 4: Run** → PASS.
+- [ ] **Step 5: Commit** `feat: home, garden and shop`.
 
-### Task 8: Missions, streak, achievements, leaderboard
+### Task 8: Missions, streak, achievements, leaderboard, friends
+
+> Changed 2026-12-13: screens use the iOS look. 排行 = iOS `RankingView` (podium for top 3 with 櫻花拱門/噴泉造景 awards, list below, my row highlighted) but **weekly by passed actions** (title `本週排行`, values `N 次`), per SPEC. Achievements go under the list on the 排行 tab. Missions and streak go on the 拍照 tab. New 好友 tab = iOS `FriendsView` with seeded friends labelled `示意` (no real lookup: Firestore rules keep profiles private).
 
 **Files:**
-- Create: `lib/domain/missions.dart`, `lib/domain/leaderboard.dart`, `assets/data/leaderboard_seed.json`, `lib/features/missions/missions_screen.dart`, `lib/features/leaderboard/leaderboard_screen.dart`
-- Test: `test/domain/missions_test.dart`, `test/domain/leaderboard_test.dart`
+- Create: `lib/domain/missions.dart`, `lib/domain/leaderboard.dart`, `lib/domain/friends.dart`, `assets/data/leaderboard_seed.json`, `assets/data/friends_seed.json`, `lib/features/missions/missions_card.dart`, `lib/features/leaderboard/leaderboard_screen.dart`, `lib/features/friends/friends_screen.dart`
+- Test: `test/domain/missions_test.dart`, `test/domain/leaderboard_test.dart`, `test/features/friends_screen_test.dart`
 
 **Interfaces:**
 - Consumes: `ActionRecord`, `ActionKind`, `Verdict`.
@@ -230,8 +236,8 @@ requirements.txt (Python deps for Vercel Functions, repo root)
   - `class Achievement { id, title, done, target }`; `List<Achievement> achievements({required double totalKg, required int busCount, required int cupCount})` → `減碳新手` 1 kg, `公車通勤達人` 10, `自備餐具達人` 20.
   - `class LeaderboardEntry { nickname; actions; bool isMe; }`; `List<LeaderboardEntry> weeklyRanking(List<LeaderboardEntry> seed, LeaderboardEntry me)` sorted by actions desc, ties by nickname. Seed has 8 classmates with nicknames like `GreenKai EcoMio TreeLee SoraGreen 小森 ZeroCarbon`, labelled `示意`.
 
-- [ ] **Step 1: Write failing tests:** bus pass + walk pass + container pending → daily `bus1` and `walk1` complete, `cup1` not; streak 5 with a pass today → 6, without → 0; ranking puts `me` with 12 actions above a seed with 11.
-- [ ] **Step 2: Run** → FAIL. **Step 3: Implement** screens following `design/reference/01_team_ui.jpg` (排行榜 and 成就 screens; show only these three achievements). **Step 4: Run** → PASS.
+- [ ] **Step 1: Write failing tests:** bus pass + walk pass + container pending → daily `bus1` and `walk1` complete, `cup1` not; streak 5 with a pass today → 6, without → 0; ranking puts `me` with 12 actions above a seed with 11; friends: my 6-char code shows, search `SUN` lists `晨光小苗`, tap `加入` moves it to `好友花園`, tapping the heart adds 1.
+- [ ] **Step 2: Run** → FAIL. **Step 3: Implement** screens in the iOS look (see note above); achievements: show only these three. **Step 4: Run** → PASS.
 - [ ] **Step 5: Commit** `feat: missions, streak, achievements and leaderboard`.
 
 ### Task 9: Bus matching API
@@ -371,7 +377,7 @@ requirements.txt (Python deps for Vercel Functions, repo root)
 
 **Interfaces:**
 - Consumes: everything above.
-- Produces: `class ScenarioState { StepId step; DateTime clock; Set<StepId> done; bool busy; }`; `class ScenarioController extends Notifier<ScenarioState> { Future<void> next(); Future<void> restart(); void goTo(StepId id); }`. `next()` ignores calls while `busy`. Each step maps to a route: onboarding → `/signin`, routePlan → `/route`, busStop → `/camera/stop`, busRide → `/trip/bus`, walkToClass → `/trip/walk`, lunchContainer → `/camera/container`, drinkTumbler → `/camera/tumbler`, eveningGarden → `/home` with the shop open, summary → `/summary`.
+- Produces: `class ScenarioState { StepId step; DateTime clock; Set<StepId> done; bool busy; }`; `class ScenarioController extends Notifier<ScenarioState> { Future<void> next(); Future<void> restart(); void goTo(StepId id); }`. `next()` ignores calls while `busy`. Each step maps to a route: onboarding → `/signin`, routePlan → `/route`, busStop → `/camera/stop`, busRide → `/trip/bus`, walkToClass → `/trip/walk`, lunchContainer → `/camera/container`, drinkTumbler → `/camera/tumbler`, eveningGarden → `/shop`, then `/garden` after a purchase, summary → `/summary`.
 - Panel content: clock `08:20 · 星期四`, step list with check marks, current place, sensor box (mode, speed, GPS count), sample-photo buttons for the current step, buttons `下一步` `重新開始一天`, switch `AI 模式：即時 / 離線`, and a note `網頁 Demo 不含 App Check；正式 App 以 Play Integrity 與 App Attest 確認真實裝置`.
 - Summary screen: points today, estimated kg saved, missions 3/3, streak `5 → 6 天`, leaderboard rank change, button `再體驗一次`.
 
