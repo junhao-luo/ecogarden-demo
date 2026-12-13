@@ -272,10 +272,10 @@ requirements.txt (Python deps for Vercel Functions, repo root)
   - `POST /api/classify_trip` body `{"points": [...], "accel_var": float, "cadence_spm": float}`.
 - Training data: `gen_synthetic_trips.py` writes 600 labelled synthetic trips (walk 3–6 km/h, cadence 90–125; scooter 20–45 km/h, cadence 0–20; bus 10–35 km/h with stops). Record in the script header that the data is synthetic for the demo. `train_walk_rf.py` trains `RandomForestClassifier(n_estimators=30, max_depth=6, random_state=42)`, prints test accuracy, and exports with `m2cgen.export_to_python` into `api/_lib/walk_model.py`.
 
-- [ ] **Step 1: Run** `pip install -r ml/requirements-dev.txt && python ml/gen_synthetic_trips.py && python ml/train_walk_rf.py` → prints accuracy ≥ 0.95 and writes `walk_model.py`.
-- [ ] **Step 2: Write failing tests:** `gps_walk.json` with cadence 112 → `pass`; the bus trace with cadence 5 → `reject` and label `vehicle`; a walk trace sped up to 12 km/h → `reject`.
-- [ ] **Step 3: Run** → FAIL. **Step 4: Implement** `walk_features.py` and `classify_trip.py`. **Step 5: Run** → PASS.
-- [ ] **Step 6: Commit** `feat: walking classifier and api`.
+- [x] **Step 1: Run** `pip install -r ml/requirements-dev.txt && python ml/gen_synthetic_trips.py && python ml/train_walk_rf.py` → prints accuracy ≥ 0.95 and writes `walk_model.py`.
+- [x] **Step 2: Write failing tests:** `gps_walk.json` with cadence 112 → `pass`; the bus trace with cadence 5 → `reject` and label `vehicle`; a walk trace sped up to 12 km/h → `reject`.
+- [x] **Step 3: Run** → FAIL. **Step 4: Implement** `walk_features.py` and `classify_trip.py`. **Step 5: Run** → PASS.
+- [x] **Step 6: Commit** `feat: walking classifier and api`.
 
 ### Task 11: Duplicate-photo check API
 

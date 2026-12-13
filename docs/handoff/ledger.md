@@ -61,3 +61,7 @@ Task 8: Ruling: added lib/features/missions/progress.dart (clockProvider + progr
 Task 8: complete (commits 7a31419..a3faa9a, tests: bash -c 'flutter test && python -m pytest api_tests -q' → 7 passed in 0.15s)
 Task 9: Ruling: requirements.txt left unchanged — it already holds only Pillow + imagehash, which is what the brief asks; match_bus.py adds its own dir to sys.path so `_lib` imports work on Vercel — cost if wrong: import error on deploy (check /api/match_bus after Ready).
 Task 9: complete (commits a81b580..2d22077, tests: bash -c 'flutter test && python -m pytest api_tests -q' → 13 passed in 0.09s)
+Task 10: Ruling: ml/requirements-dev.txt already existed in the kit with the right deps (incl. pytest) — left as is.
+Task 10: Ruling: synthetic bus trips include smooth rides without stops (noise sd 15% of speed, stops 60%) — first model gave the scripted bus trace p_walk 0.47, too close to pending; now 0.23 — cost if wrong: none for the demo (data stays synthetic, labelled in the script header).
+Task 10: Ruling: ml/data/trips.json stays git-ignored (kit .gitignore); regenerate with gen_synthetic_trips.py (seeded, deterministic).
+Task 10: complete (commits bd5ac1e..aa645e1, tests: bash -c 'flutter test && python -m pytest api_tests -q' → 18 passed in 0.25s)
