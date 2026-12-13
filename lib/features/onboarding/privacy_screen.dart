@@ -7,6 +7,7 @@ import '../../data/eco_repository.dart';
 import '../../theme/tokens.dart';
 import '../../widgets/eco_button.dart';
 import '../garden/garden_controller.dart';
+import '../missions/progress.dart';
 import 'onboarding_draft.dart';
 
 const _points = [
@@ -46,6 +47,7 @@ class _PrivacyScreenState extends ConsumerState<PrivacyScreen> {
           onLeaderboard: true,
         ));
     ref.invalidate(gardenControllerProvider);
+    ref.invalidate(progressProvider);
     if (mounted) context.go('/home');
   }
 

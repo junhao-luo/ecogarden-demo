@@ -3,12 +3,13 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart' show Widget;
 
 import 'data/auth_service.dart';
+import 'features/friends/friends_screen.dart';
 import 'features/garden/garden_screen.dart';
 import 'features/home/home_screen.dart';
+import 'features/leaderboard/leaderboard_screen.dart';
 import 'features/onboarding/baseline_screen.dart';
 import 'features/onboarding/privacy_screen.dart';
 import 'features/onboarding/sign_in_screen.dart';
-import 'features/shell/coming_soon.dart';
 import 'features/shell/tab_shell.dart';
 import 'features/shop/shop_screen.dart';
 
@@ -35,8 +36,8 @@ final routerProvider = Provider<GoRouter>((ref) {
         branches: [
           _tab('/home', const HomeScreen()),
           _tab('/garden', const GardenScreen()),
-          _tab('/ranking', const ComingSoonScreen(title: '本週排行')),
-          _tab('/friends', const ComingSoonScreen(title: '好友')),
+          _tab('/ranking', const LeaderboardScreen()),
+          _tab('/friends', const FriendsScreen()),
           _tab('/shop', const ShopScreen()),
         ],
       ),

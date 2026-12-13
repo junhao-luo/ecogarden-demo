@@ -77,6 +77,8 @@ abstract class EcoRepository {
 
   /// Actions whose local date equals [day]'s, oldest first.
   Future<List<ActionRecord>> actionsOn(DateTime day);
+  /// Every action of this user, oldest first (achievements, weekly views).
+  Future<List<ActionRecord>> allActions();
   Future<void> addAction(ActionRecord r);
   Future<Map<String, dynamic>?> garden();
   Future<void> saveGarden(Map<String, dynamic> g);

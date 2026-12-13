@@ -21,6 +21,10 @@ class MemoryRepository implements EcoRepository {
   }
 
   @override
+  Future<List<ActionRecord>> allActions() async =>
+      List.of(_actions)..sort((a, b) => a.at.compareTo(b.at));
+
+  @override
   Future<void> addAction(ActionRecord r) async {
     _actions.removeWhere((a) => a.id == r.id);
     _actions.add(r);

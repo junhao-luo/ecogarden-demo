@@ -1,0 +1,14 @@
+{
+  "note": "示意: same demo friends as the iOS app.",
+  "friends": [
+    {"id": "friend-2290", "nickname": "綠色小樹 #2290", "friendCode": "GARDEN", "landCount": 3, "hearts": 5},
+    {"id": "friend-7748", "nickname": "綠色小樹 #7748", "friendCode": "LEAF22", "landCount": 1, "hearts": 2}
+  ],
+  "suggestions": [
+    {"id": "friend-2015", "nickname": "晨光小苗", "friendCode": "SUN215", "landCount": 2},
+    {"id": "friend-6048", "nickname": "山林散步者", "friendCode": "WOOD48", "landCount": 4},
+    {"id": "friend-9921", "nickname": "小島種植家", "friendCode": "ISLE921", "landCount": 1},
+    {"id": "friend-3827", "nickname": "綠色小樹 #3827", "friendCode": "TREE27", "landCount": 3},
+    {"id": "friend-5316", "nickname": "晚風花園", "friendCode": "WIND316", "landCount": 2}
+  ]
+}

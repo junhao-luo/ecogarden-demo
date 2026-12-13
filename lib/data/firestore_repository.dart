@@ -44,6 +44,13 @@ class FirestoreRepository implements EcoRepository {
   }
 
   @override
+  Future<List<ActionRecord>> allActions() async {
+    final q = await _actions.get();
+    return q.docs.map((d) => ActionRecord.fromJson(d.data())).toList()
+      ..sort((a, b) => a.at.compareTo(b.at));
+  }
+
+  @override
   Future<void> addAction(ActionRecord r) => _actions.doc(r.id).set({
         ...r.toJson(),
         'day': dayKey(r.at),

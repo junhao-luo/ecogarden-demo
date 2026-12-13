@@ -51,6 +51,13 @@ void main() {
     expect(today.first.kgCo2eSaved, 0.06);
   });
 
+  test('allActions returns every day, oldest first', () async {
+    final repo = MemoryRepository();
+    await repo.addAction(_action('b', DateTime(2026, 12, 17, 8)));
+    await repo.addAction(_action('a', DateTime(2026, 12, 15, 8)));
+    expect((await repo.allActions()).map((a) => a.id), ['a', 'b']);
+  });
+
   test('resetDemo clears actions and garden, keeps the profile', () async {
     final repo = MemoryRepository();
     await repo.saveProfile(_penny);

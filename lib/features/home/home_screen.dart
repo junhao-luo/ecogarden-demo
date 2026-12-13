@@ -6,6 +6,7 @@ import '../../domain/points.dart';
 import '../../theme/tokens.dart';
 import '../../widgets/points_chip.dart';
 import '../garden/garden_controller.dart';
+import '../missions/missions_card.dart';
 
 const _actions = [
   (ActionKind.tumbler, '環保杯', Icons.local_cafe_outlined),
@@ -49,6 +50,8 @@ class HomeScreen extends ConsumerWidget {
             Text('Hi, ${snap!.profile!.nickname}', style: text.bodyMedium),
           const SizedBox(height: EcoSpacing.lg),
           const _Hero(),
+          const SizedBox(height: EcoSpacing.xl),
+          const MissionsCard(),
           const SizedBox(height: EcoSpacing.xl),
           Text('記錄一項行動', style: text.titleLarge),
           const SizedBox(height: EcoSpacing.md),
