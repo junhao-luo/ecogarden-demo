@@ -1,0 +1,12 @@
+{
+  "note": "Scripted answers for offline mode, keyed by sample photo id. 示意.",
+  "photos": {
+    "stop_sign_dorm": {"reusable": false, "objectType": "stop_sign", "stopName": "西屯宿舍站（示意）", "confidence": 0.93, "reason": "站牌上的站名清楚可讀"},
+    "stop_sign_fcu": {"reusable": false, "objectType": "stop_sign", "stopName": "逢甲大學站", "confidence": 0.94, "reason": "站牌上的站名清楚可讀"},
+    "container_reusable": {"reusable": true, "objectType": "food_container", "confidence": 0.92, "reason": "不鏽鋼餐盒，可重複使用"},
+    "container_disposable": {"reusable": false, "objectType": "disposable_box", "confidence": 0.9, "reason": "一次性紙餐盒，不符合自備餐具"},
+    "tumbler": {"reusable": true, "objectType": "tumbler", "confidence": 0.91, "reason": "隨行杯，可重複使用"}
+  },
+  "unknown": {"reusable": false, "objectType": "other", "confidence": 0.6, "reason": "離線模式無法判讀，已送人工確認"},
+  "route": {"recommended": "bus", "message": "9點前要到資電館，搭25路公車08:34抵達，比騎機車少排碳；今天小雨，不建議騎YouBike。"}
+}

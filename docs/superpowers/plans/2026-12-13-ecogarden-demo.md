@@ -328,10 +328,10 @@ requirements.txt (Python deps for Vercel Functions, repo root)
 - Gemini: `FirebaseAI.googleAI().generativeModel(model: geminiModel)` where `geminiModel` is `const String.fromEnvironment('GEMINI_MODEL')` and, when that is empty, the current free Flash model listed at https://firebase.google.com/docs/ai-logic/models (store it as `kDefaultGeminiModel` in `lib/ai/ai_service.dart`). Photo calls send the JPEG inline with a JSON `responseSchema` matching `PhotoJudgement` and `temperature: 0`. Route advice uses function calling: declare `getRouteOptions`, `getBusEta`, `getWeather`; the Dart side answers each call from `RoutePlanner` (Task 13), so Gemini only sees computed numbers; final answer is JSON `{recommended, message}`, message ≤ 40 Chinese characters.
 - Offline: reads `offline_ai.json` keyed by sample photo id (`stop_sign_dorm`, `stop_sign_fcu`, `container_reusable`, `container_disposable`, `tumbler`) and a scripted route advice `{recommended: bus, message: "9點前要到資電館，搭25路公車08:34抵達，比騎機車少排碳；今天小雨，不建議騎YouBike。"}`. Unknown photos (real webcam) → `confidence 0.6, reason '離線模式無法判讀，已送人工確認'`.
 
-- [ ] **Step 1: Write failing tests** with a fake primary that throws / that delays 10 s / that succeeds: throw → fallback result and `usedFallback.value == true`; delay → fallback within 8 s (use `fakeAsync`); success → primary result and `usedFallback.value == false`. Offline: `container_disposable` → `reusable == false`.
-- [ ] **Step 2: Run** → FAIL. **Step 3: Implement.** **Step 4: Run** → PASS.
+- [x] **Step 1: Write failing tests** with a fake primary that throws / that delays 10 s / that succeeds: throw → fallback result and `usedFallback.value == true`; delay → fallback within 8 s (use `fakeAsync`); success → primary result and `usedFallback.value == false`. Offline: `container_disposable` → `reusable == false`.
+- [x] **Step 2: Run** → FAIL. **Step 3: Implement.** **Step 4: Run** → PASS.
 - [ ] **Step 5: Human step:** in Firebase console → AI Logic → choose Gemini Developer API. Then `flutter run -d chrome --dart-define=GEMINI_MODEL=<model>` and try one sample photo live.
-- [ ] **Step 6: Commit** `feat: ai service with gemini and offline fallback`.
+- [x] **Step 6: Commit** `feat: ai service with gemini and offline fallback`.
 
 ### Task 13: Route planner and AI route comparison screen
 
