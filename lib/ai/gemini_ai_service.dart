@@ -57,7 +57,8 @@ class GeminiAiService implements AiService {
       AutoFunctionDeclaration(
         name: 'getRouteOptions',
         description: '取得每種交通方式的時間、抵達時間、是否遲到、減碳量與點數（已由程式計算）',
-        parameters: {},
+        parameters: {'note': Schema.string(description: '可留空')},
+        optionalParameters: ['note'],
         callable: (_) => {
           'options': [
             for (final o in options)
@@ -76,7 +77,8 @@ class GeminiAiService implements AiService {
       AutoFunctionDeclaration(
         name: 'getBusEta',
         description: '取得下一班公車的發車時間',
-        parameters: {},
+        parameters: {'note': Schema.string(description: '可留空')},
+        optionalParameters: ['note'],
         callable: (_) => {
           'busNext': options
               .where((o) => o.mode == TransportMode.bus)
@@ -87,7 +89,8 @@ class GeminiAiService implements AiService {
       AutoFunctionDeclaration(
         name: 'getWeather',
         description: '取得今天的天氣',
-        parameters: {},
+        parameters: {'note': Schema.string(description: '可留空')},
+        optionalParameters: ['note'],
         callable: (_) => {'weather': weather},
       ),
     ]);

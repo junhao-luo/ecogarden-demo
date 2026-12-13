@@ -10,6 +10,7 @@ import 'features/leaderboard/leaderboard_screen.dart';
 import 'features/onboarding/baseline_screen.dart';
 import 'features/onboarding/privacy_screen.dart';
 import 'features/onboarding/sign_in_screen.dart';
+import 'features/route/route_compare_screen.dart';
 import 'features/shell/tab_shell.dart';
 import 'features/shop/shop_screen.dart';
 
@@ -31,6 +32,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
           path: '/onboarding/privacy',
           builder: (_, _) => const PrivacyScreen()),
+      GoRoute(path: '/route', builder: (_, _) => const RouteCompareScreen()),
       StatefulShellRoute.indexedStack(
         builder: (_, _, shell) => TabShell(shell: shell),
         branches: [

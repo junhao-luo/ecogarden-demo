@@ -347,9 +347,9 @@ requirements.txt (Python deps for Vercel Functions, repo root)
   - `class RoutePlanner { List<RouteOption> plan({required TimeMode mode, required DateTime time, required TransportMode baseline}); }` For `arriveBy`, bus uses the fixture timetable (first bus whose arrival ≤ time); walk, youbike and scooter use `departAt = time − minutes`. `late` is true when `arriveAt` is after the target. Scooter points 0.
 - Screen follows `design/reference/02_transport_bus.png` (left screen): option cards with time, arrival, carbon, points, badge `推薦` on the AI choice, AI sentence on top, chip `示意` on fixture data, chip `離線模式` when fallback was used. YouBike card shows `可借 3 / 可還 12` and no points label `僅供比較`.
 
-- [ ] **Step 1: Write failing tests:** with fixture data and `arriveBy 09:00` from 08:10, walking (40 min) has `departAt 08:20` and is not late; bus arrives 08:34; scooter points 0; YouBike points 0; widget shows `推薦` on the bus card when using offline AI.
-- [ ] **Step 2: Run** → FAIL. **Step 3: Implement.** **Step 4: Run** → PASS.
-- [ ] **Step 5: Commit** `feat: ai route comparison`.
+- [x] **Step 1: Write failing tests:** with fixture data and `arriveBy 09:00` from 08:10, walking (40 min) has `departAt 08:20` and is not late; bus arrives 08:34; scooter points 0; YouBike points 0; widget shows `推薦` on the bus card when using offline AI.
+- [x] **Step 2: Run** → FAIL. **Step 3: Implement.** **Step 4: Run** → PASS.
+- [x] **Step 5: Commit** `feat: ai route comparison`.
 
 ### Task 14: In-app camera and photo verification flow
 
