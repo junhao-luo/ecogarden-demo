@@ -1,0 +1,13 @@
+{
+  "source": "環境部產品碳足跡資訊網 (Ministry of Environment Product Carbon Footprint Information Network), https://cfp-calculate.moenv.gov.tw, https://data.moenv.gov.tw/dataset/detail/CFP_P_02",
+  "version": "2026-02-10",
+  "unit": "kg CO2e per passenger-km",
+  "notes": "scooter 0.095; Class-A city bus 0.0767 rounded to 0.077; private gasoline passenger car 0.115. Confirmed by the team on 2026-12-13.",
+  "kgPerKm": {
+    "scooter": 0.095,
+    "bus": 0.077,
+    "car": 0.115,
+    "walk": 0,
+    "youbike": 0
+  }
+}

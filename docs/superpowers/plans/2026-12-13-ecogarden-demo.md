@@ -156,10 +156,10 @@ requirements.txt (Python deps for Vercel Functions, repo root)
   - `class CarbonCalculator { const CarbonCalculator(EmissionFactors f); double savedKg({required TransportMode baseline, required TransportMode actual, required double km}); double tripKg(TransportMode mode, double km); }` → `savedKg` never negative; rounds to 0.01.
   - `class PointsRules { static const perAction = {walk: 20, bus: 40, container: 15, tumbler: 15}; static const dailyCap = 200; int award({required ActionKind kind, required Verdict verdict, required int pointsAlreadyToday}); }` → pending and reject give 0; result clipped so total ≤ 200.
 
-- [ ] **Step 1: Fill `emission_factors.json`** from the Institute of Transportation open data (https://data.gov.tw/dataset/33217 and the scooter dataset 33215): kg CO2e per passenger-km for scooter, bus, car; walk 0; youbike 0. Fields: `{"source": "...", "version": "download date", "kgPerKm": {"scooter": x, "bus": y, "car": z, "walk": 0, "youbike": 0}}`. Ask the human to confirm the numbers before committing.
-- [ ] **Step 2: Write failing tests** using test-only factors `{scooter: 0.10, bus: 0.04, car: 0.20, walk: 0, youbike: 0}`: `savedKg(baseline: scooter, actual: bus, km: 3.4) == 0.20`; `savedKg(baseline: bus, actual: scooter, km: 2) == 0`; `award(kind: bus, verdict: pass, pointsAlreadyToday: 0) == 40`; `award(kind: container, verdict: pending, …) == 0`; `award(kind: bus, verdict: pass, pointsAlreadyToday: 180) == 20`.
-- [ ] **Step 3: Run** → FAIL. **Step 4: Implement.** **Step 5: Run** → PASS.
-- [ ] **Step 6: Commit** `feat: carbon calculator and points rules`.
+- [x] **Step 1: Fill `emission_factors.json`** from the Institute of Transportation open data (https://data.gov.tw/dataset/33217 and the scooter dataset 33215): kg CO2e per passenger-km for scooter, bus, car; walk 0; youbike 0. Fields: `{"source": "...", "version": "download date", "kgPerKm": {"scooter": x, "bus": y, "car": z, "walk": 0, "youbike": 0}}`. Ask the human to confirm the numbers before committing.
+- [x] **Step 2: Write failing tests** using test-only factors `{scooter: 0.10, bus: 0.04, car: 0.20, walk: 0, youbike: 0}`: `savedKg(baseline: scooter, actual: bus, km: 3.4) == 0.20`; `savedKg(baseline: bus, actual: scooter, km: 2) == 0`; `award(kind: bus, verdict: pass, pointsAlreadyToday: 0) == 40`; `award(kind: container, verdict: pending, …) == 0`; `award(kind: bus, verdict: pass, pointsAlreadyToday: 180) == 20`.
+- [x] **Step 3: Run** → FAIL. **Step 4: Implement.** **Step 5: Run** → PASS.
+- [x] **Step 6: Commit** `feat: carbon calculator and points rules`.
 
 ### Task 5: Repository and sign-in with offline fallback
 
