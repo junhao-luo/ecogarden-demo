@@ -1,78 +1,89 @@
-# EcoGarden 節能減碳花園 — Demo
+# EcoGarden 節能減碳花園
 
-Web demo for the FCU U-Impact × AI 永續行動 finals. Judges walk through one scripted day of a student, from the dorm to class by bus, lunch with an own container, a drink with an own tumbler, and back to the garden at night.
+**Turn every low-carbon choice into a garden that grows.**
+把綠色選擇，種進你的花園。
 
-- What to build: `docs/SPEC.md`
-- How to build it: `docs/superpowers/plans/2026-12-13-ecogarden-demo.md`
-- How it should look: `docs/DESIGN.md` and `design/reference/`
-- Rules for Claude Code: `CLAUDE.md`
+EcoGarden rewards university students for low-carbon habits they already have: taking the bus, walking to class, bringing their own lunch box and tumbler. Each action is **verified** (GPS, motion and photo checks with AI), turned into an honest carbon estimate, and paid out in 綠幣 (green coins) that grow a personal garden.
 
-## What you need (all free)
+▶ **Live demo:** https://ecogarden-demo.vercel.app
+🏆 Built for the **FCU U-Impact × AI 永續行動** competition finals.
 
-| Tool | Why | Link |
+> 🚧 In active development for the finals. Sign-in and cloud sync are live; the screens below are being built now.
+
+![EcoGarden design](design/reference/01_team_ui.jpg)
+
+---
+
+## The problem
+Students make green choices every day, but nobody sees them and nothing rewards them. Most "eco" apps either trust whatever the user types, or show made-up carbon numbers. Neither builds a lasting habit.
+
+## Our answer
+| | |
+|---|---|
+| 🚌 **Ride the bus** | Your phone's GPS trace is matched to real bus positions along the route, so a ride counts only if you were on the bus. |
+| 🚶 **Walk to class** | A small machine-learning model (random forest) reads speed and motion patterns to tell walking apart from riding. |
+| 🥡 **Bring your own box or cup** | Snap a photo in the app. Gemini checks that it's a reusable container, not a disposable one. A duplicate-photo check stops anyone reusing the same picture. |
+| 🧭 **Plan the greener route** | AI compares your options (bus, walk, YouBike, scooter) and explains which one fits your schedule and the weather. |
+| 🌸 **Grow your garden** | Spend 綠幣 on sakura trees, fountains, a cabin or a tree house. More points also unlock more land. |
+| 🔥 **Keep the streak** | Daily missions, streaks, achievements and a weekly class leaderboard. |
+| 👫 **Visit friends** | Share a friend code, visit each other's gardens and send hearts. |
+
+## A day with EcoGarden
+The web demo lets anyone click through one real student day, start to finish:
+
+| Time | Moment | What EcoGarden does |
 |---|---|---|
-| Git | Version control | https://git-scm.com |
-| GitHub account | Stores the code | https://github.com |
-| GitHub CLI (optional) | Create the repo from the terminal | https://cli.github.com |
-| Flutter SDK (stable) | Builds the web app | https://docs.flutter.dev/get-started/install |
-| Google Chrome | Runs the app locally | |
-| Python 3.12 | Runs the API tests and model training | https://www.python.org |
-| Node.js 18+ | Needed for `npx vercel dev` (optional) | https://nodejs.org |
-| Claude Code | Writes the code with you | https://docs.claude.com/en/docs/claude-code |
-| Vercel account (Hobby) | Hosts the demo | https://vercel.com |
-| Firebase project (Spark plan) | Login, database, Gemini | https://console.firebase.google.com |
+| 07:50 | First launch | Sign in, pick your usual transport, agree to the privacy terms |
+| 08:10 | Class at 9:00 | AI compares routes in the light rain and recommends the bus |
+| 08:16 | At the bus stop | Photo of the stop sign confirms the location |
+| 08:20 | On the bus | GPS trace is matched to the bus, **+40 綠幣** |
+| 08:34 | Walk to class | Walking detected, **+20 綠幣** |
+| 12:10 | Lunch | Own lunch box verified, **+15 綠幣** |
+| 15:30 | Drink break | Own tumbler verified, **+15 綠幣** |
+| 21:00 | Evening | Buy a decoration, watch the garden grow, see the day's summary |
 
-Do **not** link a billing account to Firebase. The demo only uses no-cost features.
+A side **Demo Control Panel** steps through the day, shows the simulated sensors, and switches between live Gemini and a fully offline mode, so the demo still works if the venue Wi-Fi fails.
 
-## Setup, step by step
+## Built to be trusted
+- **AI decides, code counts.** Gemini only judges photos and explains choices. Points, minutes and carbon always come from code.
+- **Clear rules.** Walk 20, bus 40, own container 15, own tumbler 15, at most 200 綠幣 a day. AI confidence ≥ 0.80 passes, 0.50–0.79 waits for review, below 0.50 is rejected.
+- **Honest carbon numbers.** Emission factors come from Taiwan's Ministry of Environment carbon-footprint database (環境部產品碳足跡資訊網, 2026-02-10): scooter 0.095, bus 0.077, car 0.115 kg CO₂e per passenger-km. Illustrative data is labelled 示意.
+- **Privacy first.** Camera only, never the photo library. Photos are never stored; only a perceptual hash is kept to catch duplicates.
 
-1. **Put the kit in your folder.** Unzip this kit into the folder you made, for example `EcoGarden-demo/`. You should see `CLAUDE.md`, `README.md`, `docs/`, `design/`, `assets/`, `api/`, `ml/`, `tools/`, `vercel.json`.
-2. **Start git and push to GitHub.**
-   ```bash
-   cd EcoGarden-demo
-   git init -b main
-   git add .
-   git commit -m "chore: add planning kit"
-   gh repo create ecogarden-demo --private --source=. --push
-   ```
-   Without the GitHub CLI: create an empty repo named `ecogarden-demo` on github.com, then `git remote add origin <url>` and `git push -u origin main`.
-3. **Start Claude Code** in the folder with `claude`, and paste the text from `docs/KICKOFF_PROMPT.md`. Claude Code will scaffold the Flutter app (Task 1) and push it.
-4. **Connect Vercel** after Task 1 is pushed: vercel.com → Add New → Project → Import `ecogarden-demo`. Leave the framework as "Other"; `vercel.json` sets the install, build and output settings. Click Deploy. Every push to `main` now deploys automatically, and other branches get preview links.
-5. **Firebase** (Claude Code will tell you when, in Task 5):
-   - Create a project, keep the Spark plan, add a Web app.
-   - Authentication → enable Anonymous and Google.
-   - Firestore → create database in `asia-east1`.
-   - AI Logic → choose **Gemini Developer API** (free tier).
-   - In the terminal: `dart pub global activate flutterfire_cli` then `flutterfire configure`.
-   - Authentication → Settings → Authorized domains → add your `*.vercel.app` domain.
-6. **Gemini model:** check the current free Flash model at https://firebase.google.com/docs/ai-logic/models and add it in Vercel → Settings → Environment Variables as `GEMINI_MODEL`, then redeploy.
-7. **Photos:** take three real photos (Task 14): the bus stop sign near a dorm, a disposable paper lunch box, a reusable tumbler. No faces or student IDs. The current files in `assets/photos/` are placeholders; `container_reusable.jpg` and `stop_sign_fcu.jpg` are cropped from the team's design image.
-8. **Emission factors:** fill `assets/data/emission_factors.json` from the Institute of Transportation open data (Task 4) and double-check the numbers as a team.
+## One backend, two apps
+The **web demo** (Flutter) and our **iOS app** (SwiftUI) share one Firebase project. Sign in with the same Google account on both and you see the same 綠幣, actions, garden and leaderboard.
 
-## Free replacements for paid parts of the proposal
-
-| In the proposal | In this demo | Why |
-|---|---|---|
-| Cloud Functions (Python) | Vercel Functions (Python) in `/api` | Cloud Functions needs the paid Blaze plan |
-| Cloud Storage for photos | Photos are not stored | Needs Blaze; the proposal deletes photos after checking anyway |
-| Google Maps Routes API | Prepared route data for the scripted day | Routes API needs a billing account |
-| Google Maps tiles | OpenStreetMap tiles via flutter_map | Free with attribution |
-| Live TDX and weather | Recorded demo data; live TDX optional | Venue Wi-Fi may fail |
-| App Check, Play Integrity, App Attest | Explained in the demo panel | Not applicable to a web demo |
-
-## Folder map
-
+```mermaid
+flowchart LR
+  W[Web demo<br/>Flutter] --> F[(Firebase<br/>Auth + Firestore)]
+  I[iOS app<br/>SwiftUI] --> F
+  W --> G[Gemini<br/>Firebase AI Logic]
+  I --> G
+  W --> V[Vercel Python API<br/>bus matching · walk detection · photo hash]
+  I --> V
 ```
-CLAUDE.md                 rules for Claude Code
-docs/SPEC.md              what the demo does (Chinese)
-docs/DESIGN.md            colors, fonts, components, garden art prompts
-docs/KICKOFF_PROMPT.md    first message for Claude Code
-docs/superpowers/plans/   step-by-step implementation plan (17 tasks)
-design/reference/         design images to follow
-assets/data/              scripted-day fixtures (generated by tools/gen_fixtures.py)
-assets/photos/            sample photos for the demo panel
-api/  ml/                 Python functions and model training (filled by the plan)
-tools/gen_fixtures.py     makes the GPS, bus and route fixtures
-vercel.json               Flutter build + Python functions on Vercel
-.github/workflows/ci.yml  runs flutter test and pytest on every push
+
+## Tech stack
+| Layer | Choice |
+|---|---|
+| Web app | Flutter (web), Riverpod, go_router, flutter_map with OpenStreetMap |
+| iOS app | SwiftUI |
+| Accounts and data | Firebase Authentication + Cloud Firestore |
+| AI | Gemini through Firebase AI Logic |
+| Backend logic | Python functions on Vercel (bus matching, random-forest walk classifier, perceptual hashing) |
+| Hosting and CI | Vercel + GitHub Actions |
+
+Everything runs on **free tiers**: Firebase Spark, Gemini Developer API free tier and Vercel Hobby. No billing account needed.
+
+## Run it yourself
+```bash
+flutter pub get
+flutter run -d chrome
 ```
+The full day works offline out of the box. See [docs/SETUP.md](docs/SETUP.md) for the full developer setup, Firebase and deployment.
+
+## Learn more
+- [docs/SPEC.md](docs/SPEC.md): product spec (Chinese)
+- [docs/DESIGN.md](docs/DESIGN.md): visual design system
+- [docs/BACKEND.md](docs/BACKEND.md): shared Firestore data model
+- [docs/IOS_SETUP.md](docs/IOS_SETUP.md): connecting the iOS app (Chinese)

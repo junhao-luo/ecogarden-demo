@@ -9,7 +9,7 @@ Open the repo folder and say:
 
 Session rules the user set (still in force):
 - Execute `docs/superpowers/plans/2026-12-13-ecogarden-demo.md` task by task. After EACH task: run tests, commit, push to `main`, report the Vercel status, then wait for "continue".
-- Never overwrite kit files (CLAUDE.md, README.md, docs/ originals, design/, api/, ml/, assets/photos/, vercel.json, .gitignore — append/edit only).
+- Never overwrite kit files (CLAUDE.md, docs/SETUP.md (old README), docs/ originals, design/, api/, ml/, assets/photos/, vercel.json, .gitignore — append/edit only).
 - At a **Human step** (Firebase, Gemini model, real photos), stop and give click-by-click instructions, then wait.
 - Free services only. Work directly on `main` (user consent).
 
