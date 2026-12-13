@@ -33,3 +33,4 @@ Plan: Ruling: shop prices = iOS ÷ 10 in points (12–140), land = 1 + lifetime 
 Plan: Ruling: leaderboard stays weekly by passed actions (SPEC), iOS changes from monthly grams; friends tab is seeded 示意 (rules keep profiles private) — cost if wrong: add a public friendCodes collection + rules.
 Plan: Ruling: iOS behaviours not copied: bus km stepper, instant unverified award, grams currency — they break the hard rules — cost: none.
 Plan: Ruling: keep DESIGN.md tokens (iOS forest #6E7D57/canvas #F6F2E9 are within a few shades) so demo_layout_test stays pinned — cost if wrong: change DESIGN.md, tokens.dart and the test together.
+Plan: Ruling: proposal PDF stays in the repo (user, 2026-12-13); docs/IOS_SETUP.md is zh-TW for the classmate — cost: none.
