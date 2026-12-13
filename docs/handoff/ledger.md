@@ -34,3 +34,5 @@ Plan: Ruling: leaderboard stays weekly by passed actions (SPEC), iOS changes fro
 Plan: Ruling: iOS behaviours not copied: bus km stepper, instant unverified award, grams currency — they break the hard rules — cost: none.
 Plan: Ruling: keep DESIGN.md tokens (iOS forest #6E7D57/canvas #F6F2E9 are within a few shades) so demo_layout_test stays pinned — cost if wrong: change DESIGN.md, tokens.dart and the test together.
 Plan: Ruling: proposal PDF stays in the repo (user, 2026-12-13); docs/IOS_SETUP.md is zh-TW for the classmate — cost: none.
+Task 5: live check — anonymous sign-up 200, own users/{uid} write 200, other user read 403, leaderboard read allowed (404 empty); test user deleted. Google popup + authorized domain not browser-tested.
+Task 5: complete (commits b183f14..754fd21, tests: bash -c 'flutter test && python -m pytest api_tests -q' → 7 passed in 0.18s)
