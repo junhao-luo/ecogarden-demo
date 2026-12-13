@@ -29,8 +29,10 @@ Session rules the user set (still in force):
 | 9 Bus matching API | done | 2d22077 |
 | 10 Walking classifier + API | done | aa645e1 |
 | — Dark mode (user request) | done | see git log |
-| 11 | **next** | |
-| 12–17 | not started | |
+| 11 Duplicate-photo API | done | 10d2bda |
+| 11b Live TDX bus data (user request) | code done; waiting on TDX keys (Human step) | see git log |
+| 12 | **next** | |
+| 13–17 | not started | |
 
 Task 8 notes for later tasks:
 - `clockProvider` (lib/features/missions/progress.dart) is the "now" for missions and ranking; the scripted day (Task 16) should override it. Invalidate `progressProvider` after every recorded action.

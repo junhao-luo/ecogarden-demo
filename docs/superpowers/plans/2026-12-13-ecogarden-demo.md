@@ -289,9 +289,27 @@ requirements.txt (Python deps for Vercel Functions, repo root)
   - `is_duplicate(new_hex: str, recent_hex: list[str], max_distance=8) -> bool` (Hamming distance).
   - `POST /api/photo_hash` body `{"image_b64": str, "recent": [hex,...]}` → `{"hash": str, "duplicate": bool}`. The server keeps nothing; the client stores the user's recent hashes in the repository (hash only, never the image).
 
-- [ ] **Step 1: Write failing tests:** the same image → duplicate; the same image resized to 80% and JPEG re-encoded → duplicate; `container_reusable.jpg` vs `stop_sign_fcu.jpg` → not duplicate.
-- [ ] **Step 2: Run** → FAIL. **Step 3: Implement.** **Step 4: Run** → PASS.
-- [ ] **Step 5: Commit** `feat: duplicate photo api`.
+- [x] **Step 1: Write failing tests:** the same image → duplicate; the same image resized to 80% and JPEG re-encoded → duplicate; `container_reusable.jpg` vs `stop_sign_fcu.jpg` → not duplicate.
+- [x] **Step 2: Run** → FAIL. **Step 3: Implement.** **Step 4: Run** → PASS.
+- [x] **Step 5: Commit** `feat: duplicate photo api`.
+
+### Task 11b: Live TDX bus data (added 2026-12-14, user request)
+
+> The user asked for the real TDX API. Free 基礎會員 plan only (TWD 0, 5 calls/min/key, small monthly point quota): cache the token for its lifetime and every query for 20 s. The scripted day keeps the recorded 示意 data (offline rule); live data is an extra mode.
+
+**Files:**
+- Create: `api/_lib/tdx.py`, `api/bus_live.py`
+- Test: `api_tests/test_tdx.py`
+
+**Interfaces:**
+- `TdxClient.live_buses(route) -> dict` in `bus_positions.json` shape keyed by plate (exact `RouteName.Zh_tw` match, one latest position each); `TdxClient.nearby_stops(lat, lng, radius_m=300) -> [{name, lat, lng}]`.
+- `GET /api/bus_live?route=25` → `{source: "tdx", route, buses, fetched_at}`; `GET /api/bus_live?lat=..&lng=..` → `{source, stops, fetched_at}`; 503 `TDX 金鑰未設定` without keys, 502 on TDX errors (429 serves the last cached answer).
+- Live matching: the client polls `bus_live` every 20 s, appends each bus's new position to its own history, and posts that history with the user's real GPS points to the existing `POST /api/match_bus` (body `buses`). Only works when someone is really on the bus.
+
+- [x] **Step 1: Write failing tests** with a fake HTTP transport: route mapping (25副 excluded), token fetched once, 20 s cache, spatial filter in the stop query, 503 without keys.
+- [x] **Step 2: Run** → FAIL. **Step 3: Implement.** **Step 4: Run** → PASS.
+- [ ] **Step 5: Human step:** register a free TDX account, create an API key, add `TDX_CLIENT_ID` and `TDX_CLIENT_SECRET` to Vercel (Production + Preview) and `.env.local`, redeploy, then check `/api/bus_live?route=25` returns real plates.
+- Later tasks: Task 14 `verifyStop` uses `bus_live?lat&lng` stop names when live data answers, else `stops.json`. Task 15 bus screen gets a `即時 TDX` switch (Demo Control Panel) that shows live route 25 buses on the map and, with browser geolocation, matches a real ride; labelled `即時` instead of `示意`.
 
 ### Task 12: AI service with Gemini and offline fallback
 
