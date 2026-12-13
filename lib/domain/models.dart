@@ -50,4 +50,27 @@ class ActionRecord {
 
   /// Short zh-TW explanation shown to the user.
   final String reason;
+
+  factory ActionRecord.fromJson(Map<String, dynamic> json) => ActionRecord(
+        id: json['id'] as String,
+        kind: ActionKind.values.byName(json['kind'] as String),
+        at: DateTime.parse(json['at'] as String),
+        verdict: Verdict.values.byName(json['verdict'] as String),
+        confidence: (json['confidence'] as num).toDouble(),
+        points: (json['points'] as num).toInt(),
+        reason: json['reason'] as String,
+        kgCo2eSaved: (json['kgCo2eSaved'] as num?)?.toDouble(),
+      );
+
+  /// [at] is stored as local wall time without an offset.
+  Map<String, dynamic> toJson() => {
+        'id': id,
+        'kind': kind.name,
+        'at': at.toIso8601String(),
+        'verdict': verdict.name,
+        'confidence': confidence,
+        'points': points,
+        'reason': reason,
+        'kgCo2eSaved': kgCo2eSaved,
+      };
 }

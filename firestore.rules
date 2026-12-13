@@ -1,0 +1,23 @@
+rules_version = '2';
+// Shared by the EcoGarden web demo and iOS app. See docs/BACKEND.md.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    // Profile, actions and garden: only the owner reads or writes.
+    match /users/{uid} {
+      allow read, write: if isOwner(uid);
+      match /{sub=**} {
+        allow read, write: if isOwner(uid);
+      }
+    }
+
+    // Weekly leaderboard: any signed-in user reads, owner writes own entry.
+    match /leaderboard/{week}/entries/{uid} {
+      allow read: if request.auth != null;
+      allow write: if isOwner(uid);
+    }
+  }
+}

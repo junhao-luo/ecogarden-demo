@@ -1,0 +1,41 @@
+import '../domain/models.dart';
+import 'eco_repository.dart';
+
+/// Offline repository: everything lives until the tab closes.
+class MemoryRepository implements EcoRepository {
+  UserProfile? _profile;
+  final List<ActionRecord> _actions = [];
+  Map<String, dynamic>? _garden;
+
+  @override
+  Future<UserProfile?> profile() async => _profile;
+
+  @override
+  Future<void> saveProfile(UserProfile p) async => _profile = p;
+
+  @override
+  Future<List<ActionRecord>> actionsOn(DateTime day) async {
+    final key = dayKey(day);
+    return _actions.where((a) => dayKey(a.at) == key).toList()
+      ..sort((a, b) => a.at.compareTo(b.at));
+  }
+
+  @override
+  Future<void> addAction(ActionRecord r) async {
+    _actions.removeWhere((a) => a.id == r.id);
+    _actions.add(r);
+  }
+
+  @override
+  Future<Map<String, dynamic>?> garden() async => _garden;
+
+  @override
+  Future<void> saveGarden(Map<String, dynamic> g) async =>
+      _garden = Map.of(g);
+
+  @override
+  Future<void> resetDemo() async {
+    _actions.clear();
+    _garden = null;
+  }
+}
