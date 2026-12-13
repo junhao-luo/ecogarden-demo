@@ -25,8 +25,15 @@ Session rules the user set (still in force):
 | 5 Repository + sign-in | done (Firebase ecogarden-eac63 live) | d0e6282..754fd21 |
 | 6 Onboarding | done | 5fb893b |
 | 7 Home, garden, shop (iOS look) | done | f21aa95 |
-| 8 Missions, streak, ranking, friends | **next** | |
-| 9–17 | not started | |
+| 8 Missions, streak, ranking, friends | done | a3faa9a |
+| 9 | **next** | |
+| 10–17 | not started | |
+
+Task 8 notes for later tasks:
+- `clockProvider` (lib/features/missions/progress.dart) is the "now" for missions and ranking; the scripted day (Task 16) should override it. Invalidate `progressProvider` after every recorded action.
+- Streak shown = stored `streakDays` + 1 once a pass lands today; persisting the rollover is still open.
+- Nothing writes `leaderboard/{week}/entries/{uid}` yet; do it when actions are recorded.
+- Open for the human: proposal says 自備杯具達人, SPEC says 自備餐具達人 (code follows SPEC). SPEC lists 好友社群 under 不做, but the 好友 tab exists (示意) because of the iOS-look decision.
 
 `docs/handoff/ledger.md` is a copy of the executing-plans ledger (the original lives in the git-ignored `.superpowers/sdd/2026-12-13-ecogarden-demo/progress.md`). On a new PC, recreate it with:
 `mkdir -p .superpowers/sdd/2026-12-13-ecogarden-demo && cp docs/handoff/ledger.md .superpowers/sdd/2026-12-13-ecogarden-demo/progress.md`

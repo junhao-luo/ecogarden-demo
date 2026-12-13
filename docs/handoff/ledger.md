@@ -51,3 +51,11 @@ Task 7: Ruling: 排行 and 好友 tabs are ComingSoon placeholders until Task 8.
 Task 7: Ruling: GardenController.buy/selectBuilding read state.requireValue (not `await future`, which hung under the widget-test fake clock); buttons only exist once data loaded — cost: none.
 Task 7: Ruling: added router redirect → /signin when no uid (AuthService.currentUid) — live site showed "Bad state: Not signed in" on a direct /#/shop link; test 'tabs redirect to sign-in' RED→GREEN — cost: none.
 Task 7: complete (commits 43bf33c..f21aa95, tests: bash -c 'flutter test && python -m pytest api_tests -q' → 7 passed in 0.16s)
+Task 8: Ruling: added EcoRepository.allActions() (memory + Firestore reads own actions subcollection) — achievements are lifetime (SPEC 3.6) and weekly views need >1 day; one query beats 7 actionsOn calls — cost if wrong: one extra interface method for the iOS-shared schema (read-only, no schema change).
+Task 8: Ruling: streak shown = stored streakDays (+1 once a pass lands today, via StreakTracker.next); rollover persistence left to the scripted day (Task 16) — SPEC "當天至少一次通過驗證的行動" — cost if wrong: streak not persisted across real days yet.
+Task 8: Ruling: 好友 tab kept as 示意, in-memory only, despite SPEC 1 不做「好友社群」 — user chose the iOS 5-tab look on 2026-12-13 — cost if wrong: remove one tab.
+Task 8: Ruling: achievement title 自備餐具達人 per SPEC; proposal PDF says 自備杯具達人 — SPEC is source of truth — flagged to human.
+Task 8: Ruling: friend code = deterministic FNV hash of uid over the iOS alphabet (profile.friendCode wins if set) — stable across reloads, testable — cost if wrong: codes differ from what iOS generates for the same user.
+Task 8: Ruling: no write to leaderboard/{week}/entries/{uid} in this task (brief doesn't ask) — pick up when actions are recorded (Task 9+/16) — cost if wrong: iOS users don't see web users in the ranking until then.
+Task 8: Ruling: added lib/features/missions/progress.dart (clockProvider + progressProvider), lib/features/friends/friends_controller.dart and test/features/leaderboard_screen_test.dart beyond the brief's file list — keeps screens small; clock is the hook Task 16 overrides.
+Task 8: complete (commits 7a31419..a3faa9a, tests: bash -c 'flutter test && python -m pytest api_tests -q' → 7 passed in 0.15s)

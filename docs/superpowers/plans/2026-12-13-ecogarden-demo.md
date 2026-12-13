@@ -236,9 +236,9 @@ requirements.txt (Python deps for Vercel Functions, repo root)
   - `class Achievement { id, title, done, target }`; `List<Achievement> achievements({required double totalKg, required int busCount, required int cupCount})` → `減碳新手` 1 kg, `公車通勤達人` 10, `自備餐具達人` 20.
   - `class LeaderboardEntry { nickname; actions; bool isMe; }`; `List<LeaderboardEntry> weeklyRanking(List<LeaderboardEntry> seed, LeaderboardEntry me)` sorted by actions desc, ties by nickname. Seed has 8 classmates with nicknames like `GreenKai EcoMio TreeLee SoraGreen 小森 ZeroCarbon`, labelled `示意`.
 
-- [ ] **Step 1: Write failing tests:** bus pass + walk pass + container pending → daily `bus1` and `walk1` complete, `cup1` not; streak 5 with a pass today → 6, without → 0; ranking puts `me` with 12 actions above a seed with 11; friends: my 6-char code shows, search `SUN` lists `晨光小苗`, tap `加入` moves it to `好友花園`, tapping the heart adds 1.
-- [ ] **Step 2: Run** → FAIL. **Step 3: Implement** screens in the iOS look (see note above); achievements: show only these three. **Step 4: Run** → PASS.
-- [ ] **Step 5: Commit** `feat: missions, streak, achievements and leaderboard`.
+- [x] **Step 1: Write failing tests:** bus pass + walk pass + container pending → daily `bus1` and `walk1` complete, `cup1` not; streak 5 with a pass today → 6, without → 0; ranking puts `me` with 12 actions above a seed with 11; friends: my 6-char code shows, search `SUN` lists `晨光小苗`, tap `加入` moves it to `好友花園`, tapping the heart adds 1.
+- [x] **Step 2: Run** → FAIL. **Step 3: Implement** screens in the iOS look (see note above); achievements: show only these three. **Step 4: Run** → PASS.
+- [x] **Step 5: Commit** `feat: missions, streak, achievements and leaderboard`.
 
 ### Task 9: Bus matching API
 
