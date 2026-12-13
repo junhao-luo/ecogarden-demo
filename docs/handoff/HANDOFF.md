@@ -1,0 +1,64 @@
+# Session handoff (2026-12-13)
+
+Read this first when resuming on any PC. It replaces the Claude Code chat history, which stays on the old PC.
+
+## How to resume with Claude Code
+Open the repo folder and say:
+
+> Read CLAUDE.md, docs/handoff/HANDOFF.md and docs/handoff/ledger.md, then continue the plan with superpowers:executing-plans. Same session rules as before.
+
+Session rules the user set (still in force):
+- Execute `docs/superpowers/plans/2026-12-13-ecogarden-demo.md` task by task. After EACH task: run tests, commit, push to `main`, report the Vercel status, then wait for "continue".
+- Never overwrite kit files (CLAUDE.md, README.md, docs/ originals, design/, api/, ml/, assets/photos/, vercel.json, .gitignore — append/edit only).
+- At a **Human step** (Firebase, Gemini model, real photos), stop and give click-by-click instructions, then wait.
+- Free services only. Work directly on `main` (user consent).
+
+## Progress
+| Task | State | Commit |
+|---|---|---|
+| 1 Scaffold | done | 0b07526, 044a0d2 |
+| 2 Design tokens + layout | done | 9b841e5 |
+| 3 Scenario model + fixtures | done | b7d3aaf |
+| 4 Carbon + points engine | done | 9242dae |
+| 5 Repository + sign-in | **next — blocked on 3 decisions below** | |
+| 6–17 | not started | |
+
+`docs/handoff/ledger.md` is a copy of the executing-plans ledger (the original lives in the git-ignored `.superpowers/sdd/2026-12-13-ecogarden-demo/progress.md`). On a new PC, recreate it with:
+`mkdir -p .superpowers/sdd/2026-12-13-ecogarden-demo && cp docs/handoff/ledger.md .superpowers/sdd/2026-12-13-ecogarden-demo/progress.md`
+
+## Decisions already made
+- Emission factors (user-supplied): MOENV 碳足跡資訊網 CFP_P_02, version 2026-02-10 — scooter 0.095, bus 0.077 (0.0767), car 0.115 kg CO2e/pkm; walk/youbike 0. In `assets/data/emission_factors.json`.
+- The user wants the web demo and the groupmate's SwiftUI app to **share one backend** (same Firebase project + the Vercel `/api` endpoints).
+
+## Open decisions (ask the user before Task 5)
+1. Make points (walk 20, bus 40, container 15, tumbler 15, cap 200/day) the single shared currency, shown as 綠幣 in both apps? (Recommended.)
+2. Should the iOS app also verify photos with Gemini (Firebase AI Logic has an iOS SDK) and call `/api` duplicate-hash check before awarding? (Recommended.)
+3. May the groupmate's 16 garden illustrations be copied (resized ~100 KB each) into `assets/garden/`? Groupmate must agree.
+
+## Planned Task 5 additions for the shared backend (once approved)
+- Firestore layout from the plan (`users/{uid}`, `users/{uid}/actions/{id}`, `users/{uid}/garden/state`, `leaderboard/{week}/entries/{uid}`), plus: `source: "web"|"ios"` on each action; optional `friendCode` on the profile; optional `ownedDecorationIds`, `spentPoints`, `selectedBuildingId` in garden state.
+- Write `docs/BACKEND.md` for the groupmate: every path/field with types and examples, security rules, scoring rules, endpoint URLs, a Swift write snippet.
+- Human step: one Firebase Spark project with two registered apps — Web, and iOS bundle id `com.skylarpo.ecogarden`; Google sign-in on both (anonymous uids differ per device).
+- Groupmate's side: add Firebase packages via SPM, add `GoogleService-Info.plist`, enable outgoing network (currently off for the macOS build), replace SwiftData/AppStorage with Firestore.
+
+## The groupmate's iOS app (summary of what was read)
+Folder `Eco Garden 3.xcodeproj/` (git-ignored, keep it on OneDrive, not in git). SwiftUI, iOS 27.2 target, bundle `com.skylarpo.ecogarden`. Tabs: 拍照, 我的花園, 排行, 好友, 商店.
+- Actions: tumbler, container, bus. Camera only, no gallery (matches our rule).
+- Currency 綠幣 = grams CO2 saved: cup 55 g, box 480 g, bus = km slider × (100 scooter | 170 car − 60 bus) g/km — self-labelled demo factors.
+- Garden: 1 plot per 1000 g; shop of 15 decorations 120–1400; friends via 6-char codes + hearts.
+- Local only (SwiftData `CarbonRecord`, AppStorage); rankings/friends are hard-coded demo data; no network, no AI verification, no walking, no GPS bus matching.
+- Art: 16 PNGs (GardenMap, Cabin, Sakura, Fountain, …) ~1–2.5 MB each, style matches DESIGN.md.
+
+## Notes carried forward
+- Task 17: bundle Noto Sans TC / Noto Serif TC under `assets/google_fonts/` so the offline demo keeps CJK glyphs.
+- GeoPoint.t from fixtures is UTC; DemoClock is local wall time.
+- Penny's bus trip saves ≈ (0.095 − 0.077) × 3.4 ≈ 0.06 kg — small but honest.
+
+## New PC setup (Windows)
+1. Git, Python 3.12, Google Chrome, Node.js (for `npx vercel`).
+2. Flutter stable via Scoop: `scoop bucket add extras; scoop install flutter` (old PC used Flutter 3.50.3). If `flutter` isn't on PATH in Git Bash: `export PATH=$HOME/scoop/apps/flutter/current/bin:$PATH`.
+3. `git clone https://github.com/junhao-luo/ecogarden-demo.git` into a **local, non-OneDrive folder**, then `flutter pub get` and `pip install -r requirements.txt -r ml/requirements-dev.txt`.
+4. Check: `flutter test` (27 pass) and `python -m pytest api_tests -q` (7 pass).
+5. Vercel CLI: `npm i -g vercel && vercel login && vercel link` (project `junhao-luos-projects/ecogarden-demo`). Pushes to `main` deploy to https://ecogarden-demo.vercel.app.
+6. Claude Code plugins used: superpowers (executing-plans, test-driven-development), frontend-design, ecc (dart-flutter-patterns, make-interfaces-feel-better).
+7. Copy from OneDrive into the repo folder (both are git-ignored): `reference images/` and `Eco Garden 3.xcodeproj/`.
