@@ -365,10 +365,10 @@ requirements.txt (Python deps for Vercel Functions, repo root)
   - `class VerifyController { Future<ActionRecord> verifyCup(ActionKind kind, Uint8List jpeg, {String? sampleId}); Future<StopCheck> verifyStop(Uint8List jpeg, {String? sampleId, required GeoPoint here}); }` with `class StopCheck { bool ok; String stopName; String reason; }`. Cup flow: duplicate check first (`重複的照片` → reject), then AI judgement, then `Verdict` by confidence thresholds, then points via `PointsRules`, then save record and the hash. Stop flow: AI reads `stopName`; ok when it equals a stop in `stops.json` within 150 m of `here`; otherwise reason `站名與目前位置附近的站牌不符`.
 - Capture screen follows the reference camera screens but with **no gallery icon**: title (`拍攝環保餐具` / `拍攝環保杯` / `拍攝公車站牌`), frame corners, hint text, one round shutter button, timestamp overlay `2026/12/17 12:10 · 示意位置`.
 
-- [ ] **Step 1: Write failing tests:** `container_reusable` → pass, +15; same bytes again → reject `重複的照片`, 0 points; `container_disposable` → reject; `stop_sign_fcu` at the dorm stop → `ok == false` with the mismatch reason; `stop_sign_dorm` → ok; capture screen has no widget with `Icons.photo_library` or text `相簿`.
-- [ ] **Step 2: Run** → FAIL. **Step 3: Implement.** **Step 4: Run** → PASS.
+- [x] **Step 1: Write failing tests:** `container_reusable` → pass, +15; same bytes again → reject `重複的照片`, 0 points; `container_disposable` → reject; `stop_sign_fcu` at the dorm stop → `ok == false` with the mismatch reason; `stop_sign_dorm` → ok; capture screen has no widget with `Icons.photo_library` or text `相簿`.
+- [x] **Step 2: Run** → FAIL. **Step 3: Implement.** **Step 4: Run** → PASS.
 - [ ] **Step 5: Human step:** take three photos with a phone, no faces or student IDs in frame: the bus stop sign nearest a dorm (`stop_sign_dorm.jpg`), a disposable paper lunch box (`container_disposable.jpg`), a reusable tumbler (`tumbler.jpg`). Resize to 1080 px wide, save in `assets/photos/`, update `stops.json` and the offline answers with the real stop name.
-- [ ] **Step 6: Commit** `feat: in-app camera and verification`.
+- [x] **Step 6: Commit** `feat: in-app camera and verification`.
 
 ### Task 15: Bus ride and walking trip screens
 

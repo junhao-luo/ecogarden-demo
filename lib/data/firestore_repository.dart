@@ -58,6 +58,19 @@ class FirestoreRepository implements EcoRepository {
         'createdAt': FieldValue.serverTimestamp(),
       });
 
+  CollectionReference<Map<String, dynamic>> get _hashes =>
+      _user.collection('photoHashes');
+
+  @override
+  Future<List<String>> photoHashes() async {
+    final q = await _hashes.orderBy('at', descending: true).limit(50).get();
+    return [for (final d in q.docs.reversed) d.data()['hash'] as String];
+  }
+
+  @override
+  Future<void> addPhotoHash(String hash) => _hashes
+      .add({'hash': hash, 'at': DateTime.now().toIso8601String()});
+
   @override
   Future<Map<String, dynamic>?> garden() async => (await _garden.get()).data();
 
@@ -68,7 +81,10 @@ class FirestoreRepository implements EcoRepository {
   @override
   Future<void> resetDemo() async {
     final batch = _db.batch();
-    for (final d in (await _actions.get()).docs) {
+    for (final d in [
+      ...(await _actions.get()).docs,
+      ...(await _hashes.get()).docs,
+    ]) {
       batch.delete(d.reference);
     }
     batch.delete(_garden);

@@ -83,7 +83,13 @@ abstract class EcoRepository {
   Future<Map<String, dynamic>?> garden();
   Future<void> saveGarden(Map<String, dynamic> g);
 
-  /// "重新開始一天": clears actions and garden; the profile stays.
+  /// Perceptual hashes of verified photos, newest last. Photos are never
+  /// stored; only these hashes, for the duplicate check.
+  Future<List<String>> photoHashes();
+  Future<void> addPhotoHash(String hash);
+
+  /// "重新開始一天": clears actions, photo hashes and garden; the profile
+  /// stays.
   Future<void> resetDemo();
 }
 

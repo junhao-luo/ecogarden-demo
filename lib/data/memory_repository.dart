@@ -6,6 +6,7 @@ class MemoryRepository implements EcoRepository {
   UserProfile? _profile;
   final List<ActionRecord> _actions = [];
   Map<String, dynamic>? _garden;
+  final List<String> _hashes = [];
 
   @override
   Future<UserProfile?> profile() async => _profile;
@@ -31,6 +32,12 @@ class MemoryRepository implements EcoRepository {
   }
 
   @override
+  Future<List<String>> photoHashes() async => List.of(_hashes);
+
+  @override
+  Future<void> addPhotoHash(String hash) async => _hashes.add(hash);
+
+  @override
   Future<Map<String, dynamic>?> garden() async => _garden;
 
   @override
@@ -40,6 +47,7 @@ class MemoryRepository implements EcoRepository {
   @override
   Future<void> resetDemo() async {
     _actions.clear();
+    _hashes.clear();
     _garden = null;
   }
 }

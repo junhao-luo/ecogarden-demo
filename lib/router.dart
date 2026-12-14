@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart' show Widget;
 
 import 'data/auth_service.dart';
+import 'features/camera/capture_screen.dart';
 import 'features/friends/friends_screen.dart';
 import 'features/garden/garden_screen.dart';
 import 'features/home/home_screen.dart';
@@ -33,6 +34,11 @@ final routerProvider = Provider<GoRouter>((ref) {
           path: '/onboarding/privacy',
           builder: (_, _) => const PrivacyScreen()),
       GoRoute(path: '/route', builder: (_, _) => const RouteCompareScreen()),
+      GoRoute(
+          path: '/camera/:kind',
+          builder: (_, state) => CaptureScreen(
+              kind: CaptureKind.values.asNameMap()[state.pathParameters['kind']] ??
+                  CaptureKind.container)),
       StatefulShellRoute.indexedStack(
         builder: (_, _, shell) => TabShell(shell: shell),
         branches: [
