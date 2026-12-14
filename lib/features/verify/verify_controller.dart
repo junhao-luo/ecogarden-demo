@@ -54,42 +54,49 @@ class VerifyController {
 
   Future<ActionRecord> verifyCup(ActionKind kind, Uint8List jpeg,
       {String? sampleId}) async {
-    final now = clock();
-    final id = '${kind.name}-${DateTime.now().microsecondsSinceEpoch}-${_seq++}';
     final hashed = await api.photoHash(jpeg, await repo.photoHashes());
     if (hashed.duplicate) {
-      final r = ActionRecord(
-          id: id,
-          kind: kind,
-          at: now,
-          verdict: Verdict.reject,
-          confidence: 1,
-          points: 0,
-          reason: '重複的照片');
-      await repo.addAction(r);
-      return r;
+      return recordAction(kind,
+          verdict: Verdict.reject, confidence: 1, reason: '重複的照片');
     }
     final j = await ai.judgePhoto(jpeg, PhotoTask.cupOrContainer,
         samplePhotoId: sampleId);
-    final verdict = verdictFor(j);
+    final r = await recordAction(kind,
+        verdict: verdictFor(j), confidence: j.confidence, reason: j.reason);
+    await repo.addPhotoHash(hashed.hash);
+    return r;
+  }
+
+  /// Saves an action with points from [PointsRules] (daily cap included)
+  /// and adds them to the profile. Used by photos, bus rides and walks.
+  Future<ActionRecord> recordAction(
+    ActionKind kind, {
+    required Verdict verdict,
+    required double confidence,
+    required String reason,
+    double? kgCo2eSaved,
+  }) async {
+    final now = clock();
     final today = await repo.actionsOn(now);
     final points = rules.award(
         kind: kind,
         verdict: verdict,
         pointsAlreadyToday: today.fold(0, (s, a) => s + a.points));
     final r = ActionRecord(
-        id: id,
+        id: '${kind.name}-${DateTime.now().microsecondsSinceEpoch}-${_seq++}',
         kind: kind,
         at: now,
         verdict: verdict,
-        confidence: j.confidence,
+        confidence: confidence,
         points: points,
-        reason: j.reason);
+        reason: reason,
+        kgCo2eSaved: kgCo2eSaved);
     await repo.addAction(r);
-    await repo.addPhotoHash(hashed.hash);
     if (points > 0) {
       final p = await repo.profile();
-      if (p != null) await repo.saveProfile(p.copyWith(points: p.points + points));
+      if (p != null) {
+        await repo.saveProfile(p.copyWith(points: p.points + points));
+      }
     }
     return r;
   }

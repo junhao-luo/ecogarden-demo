@@ -382,9 +382,9 @@ requirements.txt (Python deps for Vercel Functions, repo root)
 - Bus screen: `flutter_map` with OSM tiles and attribution `© OpenStreetMap contributors`, user dot (sage), bus 25 dot (dark green), distractor bus (grey), checklist `站牌已現場拍攝 ✓` `GPS 軌跡比對中 x/3` `下車後自動結算點數`, as in reference 02 middle. At the end call `matchBus` with the full trace, then show the trip-done screen (reference 02 right): `+40 點`, `本趟搭乘 3.4 公里`, `估算減碳 x kg CO2e`, `已計入本週任務`.
 - Walk screen: panel shows live sensor values (speed, cadence); no user action needed; at the end call `classifyTrip`, then trip-done with `+20 點`.
 
-- [ ] **Step 1: Write failing tests:** replay of the fixture emits frames in time order and `matchedRun` reaches ≥ 3 before the last frame; the bus screen shows `GPS 軌跡比對中 3/3` and then `+40 點` (use offline ApiClient).
-- [ ] **Step 2: Run** → FAIL. **Step 3: Implement.** **Step 4: Run** → PASS.
-- [ ] **Step 5: Commit** `feat: bus ride and walk trip screens`.
+- [x] **Step 1: Write failing tests:** replay of the fixture emits frames in time order and `matchedRun` reaches ≥ 3 before the last frame; the bus screen shows `GPS 軌跡比對中 3/3` and then `+40 點` (use offline ApiClient).
+- [x] **Step 2: Run** → FAIL. **Step 3: Implement.** **Step 4: Run** → PASS.
+- [x] **Step 5: Commit** `feat: bus ride and walk trip screens`.
 
 ### Task 16: Scenario runner, Demo Control Panel and day summary
 
